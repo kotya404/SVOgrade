@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SvoGrade - Прокачай свой скин до максимума</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">SvoGrade</span>
+                <span class="logo-icon">⚡</span>
+            </div>
+            <nav>
+                <a href="#upgrade">Апгрейд</a>
+                <a href="#ranks">Ранги</a>
+                <a href="#history">История</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="ranks-section">
+            <h2>Ваш Ранг: <span id="current-rank-name">Штурмовик</span></h2>
+            <div class="progress-container">
+                <div id="rank-progress-bar" class="progress-bar"></div>
+            </div>
+            <p>Очки опыта: <span id="exp-points">0</span></p>
+        </section>
+
+        <section id="upgrade">
+            <h2>Апгрейд предметов</h2>
+            <div class="upgrade-grid">
+                <div class="grid-column">
+                    <h3>Выберите ставку</h3>
+                    <div id="bet-items" class="items-grid"></div>
+                </div>
+                <div class="grid-column">
+                    <h3>Цель апгрейда</h3>
+                    <div id="target-items" class="items-grid"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="slider-container">
+                    <label for="chance-slider">Шанс успеха: <span id="chance-value">50</span>%</label>
+                    <input type="range" id="chance-slider" min="10" max="80" value="50">
+                </div>
+                <div class="info-text">
+                    <p>Множитель: <span id="multiplier-value">0</span>x</p>
+                    <p>Итоговый шанс: <span id="final-chance-value">0</span>%</p>
+                </div>
+                <button id="upgrade-btn">АПГРЕЙД</button>
+            </div>
+        </section>
+
+        <section id="history">
+            <h2>История апгрейдов</h2>
+            <div id="history-list" class="history-list"></div>
+        </section>
+    </main>
+
+    <div id="overlay" class="hidden">
+        <div class="overlay-content">
+            <h1 id="result-title">Результат</h1>
+            <div id="result-item"></div>
+            <button id="close-overlay">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

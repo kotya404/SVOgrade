@@ -1,0 +1,17 @@
+{
+  "items": [
+    {"id": 1, "name": "P250 | Sand Dune", "price": 100, "image": "https://via.placeholder.com/150?text=P250"},
+    {"id": 2, "name": "AK-47 | Slate", "price": 500, "image": "https://via.placeholder.com/150?text=AK-47"},
+    {"id": 3, "name": "M4A4 | Spider Lily", "price": 1200, "image": "https://via.placeholder.com/150?text=M4A4"},
+    {"id": 4, "name": "AWP | Mortis", "price": 3000, "image": "https://via.placeholder.com/150?text=AWP"},
+    {"id": 5, "name": "Knife | Doppler", "price": 15000, "image": "https://via.placeholder.com/150?text=Knife"},
+    {"id": 6, "name": "Gloves | Pandora's Box", "price": 25000, "image": "https://via.placeholder.com/150?text=Gloves"}
+  ],
+  "ranks": [
+    {"name": "Штурмовик", "min_points": 0},
+    {"name": "Сержант", "min_points": 100},
+    {"name": "Капитан", "min_points": 300},
+    {"name": "Мастер", "min_points": 600},
+    {"name": "Легенда", "min_points": 1000}
+  ]
+}
