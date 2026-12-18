@@ -1,267 +1,250 @@
-:root {
-    --bg-color: #0f0f0f;
-    --card-bg: #1a1a1a;
-    --accent-color: #ff4500;
-    --text-color: #ffffff;
-    --text-muted: #a0a0a0;
-    --border-color: #333;
-    --success-color: #28a745;
-    --fail-color: #dc3545;
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+    background: #121212;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
-    background-color: var(--card-bg);
-    padding: 30px 0;
-    border-bottom: 1px solid var(--border-color);
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #1e1e1e;
+    border-bottom: 2px solid #ff4500;
 }
 
 .logo {
-    font-size: 3rem;
+    font-size: 28px;
     font-weight: bold;
+    color: #ff4500;
+    cursor: pointer;
+    user-select: none;
+}
+
+.header-right {
     display: flex;
-    justify-content: center;
+    gap: 20px;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
 }
 
-.logo-text {
-    color: var(--accent-color);
+.balance {
+    font-size: 18px;
+    color: #ffd700;
 }
 
-.slogan {
-    color: var(--text-muted);
-    font-size: 1.2rem;
+#historyBtn {
+    background: #ff4500;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#historyBtn:hover {
+    background: #ff6a00;
 }
 
 main {
-    padding: 40px 0;
-}
-
-.main-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 60px;
-}
-
-@media (max-width: 992px) {
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-.selection-area {
+    flex: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    padding: 30px;
     gap: 20px;
 }
 
-.selection-box {
-    background: var(--card-bg);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-}
-
-.pos-card {
-    margin-top: 10px;
-    padding: 15px;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    background: #252525;
-    text-align: center;
-}
-
-.pos-card.selected {
-    border-color: var(--accent-color);
-}
-
-.pos-name {
-    display: block;
-    font-size: 1.5rem;
+.chance-display {
+    font-size: 26px;
     font-weight: bold;
+    color: #fff;
 }
 
-.pos-price {
-    color: var(--accent-color);
-}
-
-.wheel-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.chance-info {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-    font-weight: bold;
+#chanceText {
+    color: #ffd700;
 }
 
 .wheel-container {
     position: relative;
     width: 400px;
     height: 400px;
-    margin-bottom: 30px;
 }
 
 .wheel {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    border: 8px solid var(--border-color);
+    border: 4px solid #ff4500;
     position: relative;
     overflow: hidden;
-    transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
-    background: #222;
-}
-
-.wheel-segment {
-    position: absolute;
-    width: 50%;
-    height: 50%;
-    transform-origin: 100% 100%;
-    border: 1px solid rgba(255,255,255,0.1);
-    /* This is a simplified way to create segments. 
-       For a real wheel, we'd use conic-gradient or many divs.
-       Let's use a conic-gradient for the background of the wheel. */
-}
-
-/* Re-implementing wheel with conic-gradient for better visuals */
-.wheel-container .wheel {
     background: conic-gradient(
-        var(--color1) 0deg 45deg,
-        var(--color2) 45deg 90deg,
-        var(--color3) 90deg 135deg,
-        var(--color4) 135deg 180deg,
-        var(--color5) 180deg 225deg,
-        var(--color6) 225deg 270deg,
-        var(--color7) 270deg 315deg,
-        var(--color8) 315deg 360deg
+        #ff4500 0deg 40deg,
+        #ff8c00 40deg 80deg,
+        #ffd700 80deg 120deg,
+        #2ecc71 120deg 160deg,
+        #3498db 160deg 200deg,
+        #9b59b6 200deg 240deg,
+        #e74c3c 240deg 280deg,
+        #1abc9c 280deg 320deg,
+        #f1c40f 320deg 360deg
     );
-    border: 8px solid var(--border-color);
 }
 
-/* Since we have 9 positions, let's adjust the conic-gradient logic in JS */
-
-.wheel-pointer {
+.arrow {
     position: absolute;
-    top: -20px;
+    top: -10px;
     left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-top: 30px solid var(--accent-color);
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: center center;
+    width: 30px;
+    height: 30px;
+    font-size: 30px;
+    color: #fff;
+    text-shadow: 0 0 10px #000;
+    transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
     z-index: 10;
+    pointer-events: none;
 }
 
-#upgrade-btn {
-    padding: 15px 60px;
-    font-size: 1.5rem;
+.selection-panel {
+    display: flex;
+    gap: 30px;
+}
+
+.select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    background: #2a2a2a;
+    color: #fff;
+    border: 1px solid #ff4500;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#upgradeBtn {
+    padding: 15px 50px;
+    font-size: 22px;
     font-weight: bold;
-    background: var(--accent-color);
-    color: white;
+    background: #ff4500;
     border: none;
     border-radius: 8px;
+    color: #fff;
     cursor: pointer;
-    transition: transform 0.1s, background 0.2s;
+    transition: 0.2s;
 }
 
-#upgrade-btn:hover {
-    background: #e63e00;
+#upgradeBtn:hover {
+    background: #ff6a00;
     transform: scale(1.05);
 }
 
-#upgrade-btn:disabled {
-    background: #555;
-    cursor: not-allowed;
+.contracts-section {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 30px;
 }
 
-section {
-    margin-top: 60px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 40px;
+.contracts-section h2 {
+    color: #ff4500;
+    margin-bottom: 15px;
 }
 
-h2 {
-    margin-bottom: 30px;
-    border-left: 4px solid var(--accent-color);
-    padding-left: 15px;
-}
-
-.history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.history-item {
-    background: var(--card-bg);
+.contract {
+    background: #1e1e1e;
     padding: 15px;
     border-radius: 8px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-left: 4px solid var(--border-color);
+    border: 1px solid #333;
 }
 
-.history-item.success {
-    border-left-color: var(--success-color);
+.contract button {
+    background: #2ecc71;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.history-item.fail {
-    border-left-color: var(--fail-color);
+.contract button:hover {
+    background: #27ae60;
 }
 
-#overlay {
+/* Модальное окно */
+.modal {
+    display: none;
     position: fixed;
-    top: 0;
+    z-index: 100;
     left: 0;
+    top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.9);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+    background-color: rgba(0,0,0,0.8);
 }
 
-.overlay-content {
-    background: var(--card-bg);
-    padding: 50px;
-    border-radius: 20px;
-    text-align: center;
-    border: 2px solid var(--accent-color);
-    max-width: 500px;
-    width: 90%;
+.modal-content {
+    background: #1e1e1e;
+    margin: 10% auto;
+    padding: 20px;
+    border: 2px solid #ff4500;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    max-height: 70vh;
+    overflow-y: auto;
 }
 
-.hidden {
-    display: none !important;
+.close {
+    color: #fff;
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
 }
+
+.close:hover {
+    color: #ff4500;
+}
+
+#historyList p {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+}
+
+#historyList .success {
+    color: #2ecc71;
+}
+
+#historyList .fail {
+    color: #e74c3c;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#upgradeBtn.pulse {
+    animation: pulse 0.5s infinite;
+    }
