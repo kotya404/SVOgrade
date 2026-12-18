@@ -1,111 +1,114 @@
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
 
 body {
-    background: #121212;
-    color: #fff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background:#121212; color:#fff;
+    min-height:100vh; display:flex; flex-direction:column;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-    background: #1e1e1e;
-    border-bottom: 2px solid #ff4500;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 15px; background:#1e1e1e; border-bottom:2px solid #ff4500;
+    flex-wrap:wrap; gap:8px;
 }
-
-.logo { font-size: 28px; font-weight: bold; color: #ff4500; cursor: pointer; user-select: none; }
-.header-right { display: flex; gap: 20px; align-items: center; }
-.balance { font-size: 18px; color: #ffd700; }
-
+.logo { font-size:22px; font-weight:bold; color:#ff4500; cursor:pointer; }
+.header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.balance { font-size:16px; color:#ffd700; }
 #historyBtn {
-    background: #ff4500; border: none; padding: 8px 16px; border-radius: 6px;
-    color: white; font-weight: bold; cursor: pointer; transition: 0.2s;
+    background:#ff4500; border:none; padding:6px 12px; border-radius:6px;
+    color:#fff; font-weight:bold; cursor:pointer;
 }
-#historyBtn:hover { background: #ff6a00; }
 
-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 30px; gap: 20px; }
+main {
+    flex:1; display:grid; grid-template-columns:1fr 2fr 1fr;
+    gap:15px; padding:15px; max-width:1200px; margin:0 auto; width:100%;
+}
 
-.chance-display { font-size: 26px; font-weight: bold; color: #fff; }
-#chanceText { color: #ffd700; }
+/* Колесо */
+.wheel-block { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.chance-display { font-size:20px; font-weight:bold; }
+#chanceText { color:#ffd700; }
 
-.wheel-container { position: relative; width: 400px; height: 400px; }
-
+.wheel-container {
+    position:relative; width:220px; height:220px;
+}
 .wheel {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 4px solid #ff4500;
+    width:100%; height:100%; border-radius:50%;
+    border:4px solid #ff4500;
     background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
-    transition: background 0.5s;
+    transition: background .5s;
 }
-
 .arrow {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%) rotate(0deg);
-    transform-origin: center center;
-    width: 30px;
-    height: 30px;
-    font-size: 30px;
-    color: #fff;
-    text-shadow: 0 0 10px #000;
-    transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
-    z-index: 10;
-    pointer-events: none;
+    position:absolute; top:-12px; left:50%;
+    transform:translateX(-50%);
+    font-size:28px; color:#fff; text-shadow:0 0 8px #000;
+    transition: transform 2s cubic-bezier(.25,.1,.25,1);
+    pointer-events:none;
 }
 
-.selection-panel { display: flex; gap: 30px; }
-.select-group { display: flex; flex-direction: column; gap: 5px; }
-
-select {
-    padding: 10px; font-size: 16px; background: #2a2a2a; color: #fff;
-    border: 1px solid #ff4500; border-radius: 6px; cursor: pointer;
+.chance-buttons { display:flex; gap:8px; }
+.chance-buttons button {
+    background:#333; border:1px solid #ff4500; color:#ffd700;
+    padding:6px 12px; border-radius:6px; cursor:pointer;
+    font-weight:bold;
 }
+.chance-buttons button:hover { background:#ff4500; color:#fff; }
 
 #upgradeBtn {
-    padding: 15px 50px; font-size: 22px; font-weight: bold;
-    background: #ff4500; border: none; border-radius: 8px;
-    color: #fff; cursor: pointer; transition: 0.2s;
+    padding:12px 30px; font-size:18px; font-weight:bold;
+    background:#ff4500; border:none; border-radius:8px; color:#fff;
+    cursor:pointer; width:100%;
 }
-#upgradeBtn:hover { background: #ff6a00; transform: scale(1.05); }
+#upgradeBtn:hover { background:#ff6a00; }
 
-.contracts-section { width: 100%; max-width: 600px; margin-top: 30px; }
-.contracts-section h2 { color: #ff4500; margin-bottom: 15px; }
-
-.contract {
-    background: #1e1e1e; padding: 15px; border-radius: 8px;
-    margin-bottom: 10px; display: flex; justify-content: space-between;
-    align-items: center; border: 1px solid #333;
+/* Панели */
+.left-panel, .right-panel {
+    background:#1e1e1e; padding:12px; border-radius:10px;
+    border:1px solid #333;
 }
-.contract button {
-    background: #2ecc71; border: none; padding: 8px 16px; border-radius: 6px;
-    color: #fff; font-weight: bold; cursor: pointer;
+.left-panel h3, .right-panel h3 {
+    margin-bottom:10px; color:#ff4500; font-size:18px;
 }
-.contract button:hover { background: #27ae60; }
 
+.tabs { display:flex; gap:6px; margin-bottom:10px; }
+.tab {
+    flex:1; background:#2a2a2a; border:none; color:#fff;
+    padding:8px; border-radius:6px; cursor:pointer;
+}
+.tab.active { background:#ff4500; font-weight:bold; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+
+/* Карточки званий */
+.rank-card {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px; background:#2a2a2a; border-radius:8px;
+    margin-bottom:6px; font-size:14px;
+}
+.rank-card button {
+    background:#2ecc71; border:none; padding:5px 10px;
+    border-radius:5px; color:#fff; font-weight:bold; cursor:pointer;
+}
+.rank-card button:disabled { background:#555; cursor:not-allowed; }
+
+/* Модалка */
 .modal {
-    display: none; position: fixed; z-index: 100; left: 0; top: 0;
-    width: 100%; height: 100%; background-color: rgba(0,0,0,0.8);
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.8);
+    z-index:100;
 }
 .modal-content {
-    background: #1e1e1e; margin: 10% auto; padding: 20px;
-    border: 2px solid #ff4500; border-radius: 10px;
-    width: 80%; max-width: 600px; max-height: 70vh; overflow-y: auto;
+    background:#1e1e1e; margin:15% auto; padding:15px;
+    width:90%; max-width:500px; border-radius:10px;
+    border:2px solid #ff4500; max-height:70vh; overflow-y:auto;
 }
-.close { color: #fff; float: right; font-size: 28px; cursor: pointer; }
-.close:hover { color: #ff4500; }
-#historyList p { padding: 10px; border-bottom: 1px solid #333; }
-#historyList .success { color: #2ecc71; }
-#historyList .fail { color: #e74c3c; }
+.close { float:right; font-size:24px; cursor:pointer; color:#fff; }
 
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1); }
+/* Адаптив под мобилку */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns:1fr;
+        padding:10px;
+    }
+    .wheel-container { width:180px; height:180px; }
+    .left-panel, .right-panel { order:2; }
+    .wheel-block { order:1; }
 }
-#upgradeBtn.pulse { animation: pulse 0.5s infinite; }
