@@ -3,58 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SvoGrade - Прокачай свой скин</title>
+    <title>SvoGrade — Апгрейд должностей</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="container">
-            <div class="logo">
-                <span class="logo-text">SvoGrade</span>
-                <span>⚡</span>
-            </div>
-            <p class="slogan">Прокачай свой скин до максимума</p>
+        <div class="logo" onclick="resetToMain()">SvoGrade ⚡</div>
+        <div class="header-right">
+            <div class="balance">Контракты: <span id="balance">1000</span></div>
+            <button id="historyBtn" onclick="openHistory()">История</button>
         </div>
     </header>
 
-    <main class="container">
-        <div class="main-layout">
-            <div class="selection-area">
-                <div class="selection-box">
-                    <h2>Текущая позиция</h2>
-                    <div id="current-pos-display" class="pos-card"></div>
-                </div>
-                <div class="selection-box">
-                    <h2>Цель апгрейда</h2>
-                    <div id="target-pos-display" class="pos-card"></div>
-                </div>
-                <div class="selection-box">
-                    <h2>Шанс успеха</h2>
-                    <div class="chance-info" id="chance-value">0%</div>
-                    <p style="color: var(--text-muted)">Шанс рассчитывается автоматически на основе цен.</p>
-                </div>
-            </div>
+    <main>
+        <div class="chance-display">
+            Шанс успеха: <span id="chanceText">0%</span>
+        </div>
 
-            <div class="wheel-area">
-                <div class="wheel-container">
-                    <div class="wheel-pointer"></div>
-                    <div id="wheel" class="wheel"></div>
-                </div>
-                <button id="upgrade-btn">АПГРЕЙД</button>
+        <div class="wheel-container">
+            <div class="wheel" id="wheel">
+                <!-- Сектора генерируются JS -->
+            </div>
+            <div class="arrow" id="arrow">▲</div>
+        </div>
+
+        <div class="selection-panel">
+            <div class="select-group">
+                <label>Текущая должность</label>
+                <select id="currentRank"></select>
+            </div>
+            <div class="select-group">
+                <label>Целевая должность</label>
+                <select id="targetRank"></select>
             </div>
         </div>
 
-        <section>
-            <h2>История апгрейдов</h2>
-            <div id="history-list" class="history-list"></div>
-        </section>
+        <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
+
+        <div class="contracts-section">
+            <h2>Контракты</h2>
+            <div id="contractsList"></div>
+        </div>
     </main>
 
-    <div id="overlay" class="hidden">
-        <div class="overlay-content">
-            <h1 id="result-title"></h1>
-            <div id="result-item"></div>
-            <button id="close-overlay" style="margin-top: 20px; padding: 10px 20px; background: var(--accent-color); border: none; color: white; border-radius: 5px; cursor: pointer;">Закрыть</button>
+    <!-- Модальное окно истории -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHistory()">&times;</span>
+            <h2>История апгрейдов</h2>
+            <div id="historyList"></div>
         </div>
     </div>
 
