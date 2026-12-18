@@ -10,54 +10,34 @@
     <header>
         <div class="logo" onclick="resetToMain()">SvoGrade ⚡</div>
         <div class="header-right">
-            <div class="balance">Контракты: <span id="balance">5</span></div>
-            <button id="historyBtn" onclick="openHistory()">История</button>
+            <a href="contracts.html" class="nav-btn">Контракты</a>
+            <button class="nav-btn" onclick="openHistory()">История</button>
+            <div class="balance">💰 <span id="balance">5</span></div>
         </div>
     </header>
 
     <main>
-        <!-- Колесо -->
-        <div class="wheel-block">
-            <div class="chance-display">Шанс успеха: <span id="chanceText">0%</span></div>
-            <div class="wheel-container">
-                <div class="wheel" id="wheel"></div>
-                <div class="arrow" id="arrow">▲</div>
-            </div>
+        <div class="chance-display">Шанс успеха: <span id="chanceText">0%</span></div>
 
-            <!-- Кнопки шанса -->
-            <div class="chance-buttons">
-                <button onclick="setChance(70)">70%</button>
-                <button onclick="setChance(50)">50%</button>
-                <button onclick="setChance(30)">30%</button>
-            </div>
-
-            <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
+        <div class="wheel-container">
+            <div class="wheel" id="wheel"></div>
+            <div class="arrow" id="arrow">▲</div>
         </div>
 
-        <!-- Левая колонка: Инвентарь + Магазин -->
-        <div class="left-panel">
-            <div class="tabs">
-                <button class="tab active" onclick="switchTab('inventory')">Инвентарь</button>
-                <button class="tab" onclick="switchTab('shop')">Магазин</button>
+        <div class="controls">
+            <div class="select-group">
+                <label>Текущее звание</label>
+                <select id="currentRank"></select>
             </div>
-
-            <div id="inventoryTab" class="tab-content active">
-                <div id="inventoryList"></div>
-            </div>
-
-            <div id="shopTab" class="tab-content">
-                <div id="shopList"></div>
+            <div class="select-group">
+                <label>Целевое звание</label>
+                <select id="targetRank"></select>
             </div>
         </div>
 
-        <!-- Правая колонка: цель апгрейда -->
-        <div class="right-panel">
-            <h3>Цель апгрейда</h3>
-            <div id="targetList"></div>
-        </div>
+        <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
     </main>
 
-    <!-- Модалка истории -->
     <div id="historyModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHistory()">&times;</span>
