@@ -8,107 +8,90 @@ body {
 header {
     display:flex; justify-content:space-between; align-items:center;
     padding:10px 15px; background:#1e1e1e; border-bottom:2px solid #ff4500;
-    flex-wrap:wrap; gap:8px;
 }
 .logo { font-size:22px; font-weight:bold; color:#ff4500; cursor:pointer; }
-.header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-.balance { font-size:16px; color:#ffd700; }
-#historyBtn {
-    background:#ff4500; border:none; padding:6px 12px; border-radius:6px;
-    color:#fff; font-weight:bold; cursor:pointer;
+.header-right { display:flex; align-items:center; gap:10px; }
+
+.nav-btn {
+    background:#ff4500; border:none; color:#fff; padding:6px 12px;
+    border-radius:6px; font-weight:bold; cursor:pointer; text-decoration:none;
+    font-size:14px;
 }
+.nav-btn:hover { background:#ff6a00; }
+
+.balance { color:#ffd700; font-weight:bold; }
 
 main {
-    flex:1; display:grid; grid-template-columns:1fr 2fr 1fr;
-    gap:15px; padding:15px; max-width:1200px; margin:0 auto; width:100%;
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:18px; padding:20px;
 }
 
-/* Колесо */
-.wheel-block { display:flex; flex-direction:column; align-items:center; gap:12px; }
-.chance-display { font-size:20px; font-weight:bold; }
+.chance-display { font-size:22px; font-weight:bold; }
 #chanceText { color:#ffd700; }
 
 .wheel-container {
-    position:relative; width:220px; height:220px;
+    position:relative; width:250px; height:250px;
 }
 .wheel {
     width:100%; height:100%; border-radius:50%;
-    border:4px solid #ff4500;
+    border:5px solid #ff4500;
     background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
     transition: background .5s;
+    box-shadow: 0 0 30px rgba(255,69,0,.4);
 }
 .arrow {
-    position:absolute; top:-12px; left:50%;
-    transform:translateX(-50%);
-    font-size:28px; color:#fff; text-shadow:0 0 8px #000;
-    transition: transform 2s cubic-bezier(.25,.1,.25,1);
+    position:absolute; top:50%; left:50%;
+    font-size:32px; color:#fff; text-shadow:0 0 10px #000;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transition: transform 2.5s cubic-bezier(.22,1,.36,1);
     pointer-events:none;
+    z-index:10;
 }
 
-.chance-buttons { display:flex; gap:8px; }
-.chance-buttons button {
-    background:#333; border:1px solid #ff4500; color:#ffd700;
-    padding:6px 12px; border-radius:6px; cursor:pointer;
-    font-weight:bold;
+.controls { display:flex; gap:20px; }
+.select-group { display:flex; flex-direction:column; gap:5px; }
+label { font-size:13px; color:#aaa; }
+select {
+    padding:8px 12px; background:#2a2a2a; color:#fff;
+    border:1px solid #ff4500; border-radius:6px; font-size:14px;
 }
-.chance-buttons button:hover { background:#ff4500; color:#fff; }
 
 #upgradeBtn {
-    padding:12px 30px; font-size:18px; font-weight:bold;
+    padding:12px 40px; font-size:18px; font-weight:bold;
     background:#ff4500; border:none; border-radius:8px; color:#fff;
-    cursor:pointer; width:100%;
+    cursor:pointer; transition:.2s;
 }
-#upgradeBtn:hover { background:#ff6a00; }
+#upgradeBtn:hover { background:#ff6a00; transform:scale(1.05); }
+#upgradeBtn:disabled { background:#555; cursor:not-allowed; }
 
-/* Панели */
-.left-panel, .right-panel {
-    background:#1e1e1e; padding:12px; border-radius:10px;
+/* Контракты */
+#contractsList { width:100%; max-width:500px; display:flex; flex-direction:column; gap:10px; }
+.contract {
+    display:flex; justify-content:space-between; align-items:center;
+    background:#1e1e1e; padding:12px; border-radius:8px;
     border:1px solid #333;
 }
-.left-panel h3, .right-panel h3 {
-    margin-bottom:10px; color:#ff4500; font-size:18px;
+.contract button {
+    background:#2ecc71; border:none; color:#fff; padding:8px 14px;
+    border-radius:6px; font-weight:bold; cursor:pointer;
 }
-
-.tabs { display:flex; gap:6px; margin-bottom:10px; }
-.tab {
-    flex:1; background:#2a2a2a; border:none; color:#fff;
-    padding:8px; border-radius:6px; cursor:pointer;
-}
-.tab.active { background:#ff4500; font-weight:bold; }
-.tab-content { display:none; }
-.tab-content.active { display:block; }
-
-/* Карточки званий */
-.rank-card {
-    display:flex; justify-content:space-between; align-items:center;
-    padding:8px; background:#2a2a2a; border-radius:8px;
-    margin-bottom:6px; font-size:14px;
-}
-.rank-card button {
-    background:#2ecc71; border:none; padding:5px 10px;
-    border-radius:5px; color:#fff; font-weight:bold; cursor:pointer;
-}
-.rank-card button:disabled { background:#555; cursor:not-allowed; }
+.contract button:hover { background:#27ae60; }
 
 /* Модалка */
-.modal {
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.8);
-    z-index:100;
-}
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:100; }
 .modal-content {
     background:#1e1e1e; margin:15% auto; padding:15px;
     width:90%; max-width:500px; border-radius:10px;
     border:2px solid #ff4500; max-height:70vh; overflow-y:auto;
 }
 .close { float:right; font-size:24px; cursor:pointer; color:#fff; }
+#historyList p { padding:8px 0; border-bottom:1px solid #333; }
 
-/* Адаптив под мобилку */
-@media (max-width: 768px) {
-    main {
-        grid-template-columns:1fr;
-        padding:10px;
-    }
-    .wheel-container { width:180px; height:180px; }
-    .left-panel, .right-panel { order:2; }
-    .wheel-block { order:1; }
+h1 { color:#ff4500; margin-bottom:10px; }
+
+@media (max-width:768px) {
+    .wheel-container { width:200px; height:200px; }
+    .controls { flex-direction:column; }
 }
