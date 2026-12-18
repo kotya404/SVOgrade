@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SvoGrade — Апгрейд должностей</title>
+    <title>SvoGrade — Апгрейд воинских званий</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="logo" onclick="resetToMain()">SvoGrade ⚡</div>
         <div class="header-right">
-            <div class="balance">Контракты: <span id="balance">1000</span></div>
+            <div class="balance">Контракты: <span id="balance">5</span></div>
             <button id="historyBtn" onclick="openHistory()">История</button>
         </div>
     </header>
@@ -21,19 +21,17 @@
         </div>
 
         <div class="wheel-container">
-            <div class="wheel" id="wheel">
-                <!-- Сектора генерируются JS -->
-            </div>
+            <div class="wheel" id="wheel"></div>
             <div class="arrow" id="arrow">▲</div>
         </div>
 
         <div class="selection-panel">
             <div class="select-group">
-                <label>Текущая должность</label>
+                <label>Текущее воинское звание</label>
                 <select id="currentRank"></select>
             </div>
             <div class="select-group">
-                <label>Целевая должность</label>
+                <label>Целевое воинское звание</label>
                 <select id="targetRank"></select>
             </div>
         </div>
@@ -46,7 +44,6 @@
         </div>
     </main>
 
-    <!-- Модальное окно истории -->
     <div id="historyModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHistory()">&times;</span>
