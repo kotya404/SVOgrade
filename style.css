@@ -1,9 +1,4 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
 
 body {
     background: #121212;
@@ -22,83 +17,30 @@ header {
     border-bottom: 2px solid #ff4500;
 }
 
-.logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #ff4500;
-    cursor: pointer;
-    user-select: none;
-}
-
-.header-right {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.balance {
-    font-size: 18px;
-    color: #ffd700;
-}
+.logo { font-size: 28px; font-weight: bold; color: #ff4500; cursor: pointer; user-select: none; }
+.header-right { display: flex; gap: 20px; align-items: center; }
+.balance { font-size: 18px; color: #ffd700; }
 
 #historyBtn {
-    background: #ff4500;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
+    background: #ff4500; border: none; padding: 8px 16px; border-radius: 6px;
+    color: white; font-weight: bold; cursor: pointer; transition: 0.2s;
 }
+#historyBtn:hover { background: #ff6a00; }
 
-#historyBtn:hover {
-    background: #ff6a00;
-}
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 30px; gap: 20px; }
 
-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px;
-    gap: 20px;
-}
+.chance-display { font-size: 26px; font-weight: bold; color: #fff; }
+#chanceText { color: #ffd700; }
 
-.chance-display {
-    font-size: 26px;
-    font-weight: bold;
-    color: #fff;
-}
-
-#chanceText {
-    color: #ffd700;
-}
-
-.wheel-container {
-    position: relative;
-    width: 400px;
-    height: 400px;
-}
+.wheel-container { position: relative; width: 400px; height: 400px; }
 
 .wheel {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     border: 4px solid #ff4500;
-    position: relative;
-    overflow: hidden;
-    background: conic-gradient(
-        #ff4500 0deg 40deg,
-        #ff8c00 40deg 80deg,
-        #ffd700 80deg 120deg,
-        #2ecc71 120deg 160deg,
-        #3498db 160deg 200deg,
-        #9b59b6 200deg 240deg,
-        #e74c3c 240deg 280deg,
-        #1abc9c 280deg 320deg,
-        #f1c40f 320deg 360deg
-    );
+    background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
+    transition: background 0.5s;
 }
 
 .arrow {
@@ -117,134 +59,53 @@ main {
     pointer-events: none;
 }
 
-.selection-panel {
-    display: flex;
-    gap: 30px;
-}
-
-.select-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
+.selection-panel { display: flex; gap: 30px; }
+.select-group { display: flex; flex-direction: column; gap: 5px; }
 
 select {
-    padding: 10px;
-    font-size: 16px;
-    background: #2a2a2a;
-    color: #fff;
-    border: 1px solid #ff4500;
-    border-radius: 6px;
-    cursor: pointer;
+    padding: 10px; font-size: 16px; background: #2a2a2a; color: #fff;
+    border: 1px solid #ff4500; border-radius: 6px; cursor: pointer;
 }
 
 #upgradeBtn {
-    padding: 15px 50px;
-    font-size: 22px;
-    font-weight: bold;
-    background: #ff4500;
-    border: none;
-    border-radius: 8px;
-    color: #fff;
-    cursor: pointer;
-    transition: 0.2s;
+    padding: 15px 50px; font-size: 22px; font-weight: bold;
+    background: #ff4500; border: none; border-radius: 8px;
+    color: #fff; cursor: pointer; transition: 0.2s;
 }
+#upgradeBtn:hover { background: #ff6a00; transform: scale(1.05); }
 
-#upgradeBtn:hover {
-    background: #ff6a00;
-    transform: scale(1.05);
-}
-
-.contracts-section {
-    width: 100%;
-    max-width: 600px;
-    margin-top: 30px;
-}
-
-.contracts-section h2 {
-    color: #ff4500;
-    margin-bottom: 15px;
-}
+.contracts-section { width: 100%; max-width: 600px; margin-top: 30px; }
+.contracts-section h2 { color: #ff4500; margin-bottom: 15px; }
 
 .contract {
-    background: #1e1e1e;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid #333;
+    background: #1e1e1e; padding: 15px; border-radius: 8px;
+    margin-bottom: 10px; display: flex; justify-content: space-between;
+    align-items: center; border: 1px solid #333;
 }
-
 .contract button {
-    background: #2ecc71;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    color: #fff;
-    font-weight: bold;
-    cursor: pointer;
+    background: #2ecc71; border: none; padding: 8px 16px; border-radius: 6px;
+    color: #fff; font-weight: bold; cursor: pointer;
 }
+.contract button:hover { background: #27ae60; }
 
-.contract button:hover {
-    background: #27ae60;
-}
-
-/* Модальное окно */
 .modal {
-    display: none;
-    position: fixed;
-    z-index: 100;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.8);
+    display: none; position: fixed; z-index: 100; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.8);
 }
-
 .modal-content {
-    background: #1e1e1e;
-    margin: 10% auto;
-    padding: 20px;
-    border: 2px solid #ff4500;
-    border-radius: 10px;
-    width: 80%;
-    max-width: 600px;
-    max-height: 70vh;
-    overflow-y: auto;
+    background: #1e1e1e; margin: 10% auto; padding: 20px;
+    border: 2px solid #ff4500; border-radius: 10px;
+    width: 80%; max-width: 600px; max-height: 70vh; overflow-y: auto;
 }
-
-.close {
-    color: #fff;
-    float: right;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.close:hover {
-    color: #ff4500;
-}
-
-#historyList p {
-    padding: 10px;
-    border-bottom: 1px solid #333;
-}
-
-#historyList .success {
-    color: #2ecc71;
-}
-
-#historyList .fail {
-    color: #e74c3c;
-}
+.close { color: #fff; float: right; font-size: 28px; cursor: pointer; }
+.close:hover { color: #ff4500; }
+#historyList p { padding: 10px; border-bottom: 1px solid #333; }
+#historyList .success { color: #2ecc71; }
+#historyList .fail { color: #e74c3c; }
 
 @keyframes pulse {
     0% { transform: scale(1); }
     50% { transform: scale(1.05); }
     100% { transform: scale(1); }
 }
-
-#upgradeBtn.pulse {
-    animation: pulse 0.5s infinite;
-    }
+#upgradeBtn.pulse { animation: pulse 0.5s infinite; }
