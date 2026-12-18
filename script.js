@@ -11,101 +11,170 @@ const ranks = [
 ];
 
 const contracts = [
-    { name: 'Патруль', reward: 1, time: '5 мин' },
-    { name: 'Захват базы', reward: 2, time: '15 мин' },
-    { name: 'Спецоперация', reward: 5, time: '1 час' }
+    { name: 'Патруль', reward: 1 },
+    { name: 'Захват базы', reward: 2 },
+    { name: 'Спецоперация', reward: 5 }
 ];
 
 let balance = 5;
-let currentRank = 0;
+let ownedRanks = [0]; // какие звания уже есть
+let targetIndex = 1;
 let history = [];
 
+// Загрузка/сохранение
 function loadState() {
-    const savedBalance = localStorage.getItem('svograde_balance');
-    if (savedBalance) balance = parseInt(savedBalance);
-    const savedRank = localStorage.getItem('svograde_rank');
-    if (savedRank) currentRank = parseInt(savedRank);
-    const savedHistory = localStorage.getItem('svograde_history');
-    if (savedHistory) history = JSON.parse(savedHistory);
+    const b = localStorage.getItem('sv_balance'); if (b) balance = parseInt(b);
+    const o = localStorage.getItem('sv_owned'); if (o) ownedRanks = JSON.parse(o);
+    const h = localStorage.getItem('sv_history'); if (h) history = JSON.parse(h);
 }
-
 function saveState() {
-    localStorage.setItem('svograde_balance', balance);
-    localStorage.setItem('svograde_rank', currentRank);
-    localStorage.setItem('svograde_history', JSON.stringify(history));
+    localStorage.setItem('sv_balance', balance);
+    localStorage.setItem('sv_owned', JSON.stringify(ownedRanks));
+    localStorage.setItem('sv_history', JSON.stringify(history));
 }
 
 function updateUI() {
     document.getElementById('balance').textContent = balance;
-    updateSelects();
+    renderInventory();
+    renderShop();
+    renderTargets();
     updateChance();
+    renderContracts();
 }
 
-function updateSelects() {
-    const currentSelect = document.getElementById('currentRank');
-    const targetSelect = document.getElementById('targetRank');
-    currentSelect.innerHTML = '';
-    targetSelect.innerHTML = '';
-
-    ranks.forEach((rank, index) => {
-        const option1 = document.createElement('option');
-        option1.value = index;
-        option1.textContent = rank.name;
-        if (index === currentRank) option1.selected = true;
-        currentSelect.appendChild(option1);
-
-        const option2 = document.createElement('option');
-        option2.value = index;
-        option2.textContent = rank.name;
-        if (index === currentRank + 1) option2.selected = true;
-        targetSelect.appendChild(option2);
+// Инвентарь — только купленные звания
+function renderInventory() {
+    const box = document.getElementById('inventoryList');
+    box.innerHTML = '';
+    ownedRanks.forEach(i => {
+        const div = document.createElement('div');
+        div.className = 'rank-card';
+        div.innerHTML = `<span>${ranks[i].name}</span><span style="color:#ffd700">${ranks[i].price} к.</span>`;
+        box.appendChild(div);
     });
-
-    currentSelect.onchange = () => {
-        currentRank = parseInt(currentSelect.value);
-        saveState();
-        updateChance();
-    };
-    targetSelect.onchange = updateChance;
+    if (ownedRanks.length === 0) {
+        box.innerHTML = '<p>Пусто. Купи звание в магазине.</p>';
+    }
 }
 
+// Магазин — все звания, которые можно купить
+function renderShop() {
+    const box = document.getElementById('shopList');
+    box.innerHTML = '';
+    ranks.forEach((rank, i) => {
+        const owned = ownedRanks.includes(i);
+        const div = document.createElement('div');
+        div.className = 'rank-card';
+        div.innerHTML = `
+            <span>${rank.name}</span>
+            <button onclick="buyRank(${i})" ${owned || balance < rank.price ? 'disabled' : ''}>
+                ${owned ? 'Куплено' : 'Купить за ' + rank.price}
+            </button>`;
+        box.appendChild(div);
+    });
+    // Контракты
+    const cBox = document.createElement('div');
+    cBox.innerHTML = '<h3 style="color:#ff4500;margin:10px 0">Контракты</h3>';
+    contracts.forEach((c, i) => {
+        const d = document.createElement('div');
+        d.className = 'rank-card';
+        d.innerHTML = `<span>${c.name}</span><button onclick="signContract(${i})">+${c.reward}</button>`;
+        cBox.appendChild(d);
+    });
+    box.appendChild(cBox);
+}
+
+function buyRank(i) {
+    if (ownedRanks.includes(i) || balance < ranks[i].price) return;
+    balance -= ranks[i].price;
+    ownedRanks.push(i);
+    saveState();
+    updateUI();
+}
+
+function signContract(i) {
+    balance += contracts[i].reward;
+    saveState();
+    updateUI();
+}
+
+// Цель апгрейда — список званий, которые выше текущего (выбранного)
+function renderTargets() {
+    const box = document.getElementById('targetList');
+    box.innerHTML = '';
+    // текущее звание — первое в ownedRanks (или 0)
+    const current = ownedRanks.length ? Math.min(...ownedRanks) : 0;
+    ranks.forEach((rank, i) => {
+        if (i <= current) return; // только выше текущего
+        const div = document.createElement('div');
+        div.className = 'rank-card';
+        div.innerHTML = `
+            <span>${rank.name}</span>
+            <button onclick="selectTarget(${i})" ${targetIndex === i ? 'style="background:#ff4500"' : ''}>
+                ${targetIndex === i ? 'Выбрано' : 'Выбрать'}
+            </button>`;
+        box.appendChild(div);
+    });
+}
+
+function selectTarget(i) {
+    targetIndex = i;
+    updateUI();
+}
+
+// Шанс и цвет колеса
 function updateChance() {
-    const targetIndex = parseInt(document.getElementById('targetRank').value);
     const chanceEl = document.getElementById('chanceText');
     const wheel = document.getElementById('wheel');
 
-    if (targetIndex <= currentRank) {
+    // текущее звание — минимальное из ownedRanks
+    const current = ownedRanks.length ? Math.min(...ownedRanks) : 0;
+    if (targetIndex <= current) {
         chanceEl.textContent = '0%';
         wheel.style.background = 'conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg)';
         return;
     }
 
-    const currentPrice = ranks[currentRank].price;
+    const currentPrice = ranks[current].price;
     const targetPrice = ranks[targetIndex].price;
     const chance = Math.min(Math.round((currentPrice / targetPrice) * 100), 100);
 
     chanceEl.textContent = chance + '%';
 
-    const degrees = (chance / 100) * 360;
-    wheel.style.background = `conic-gradient(#ff4500 0deg ${degrees}deg, #1e1e1e ${degrees}deg 360deg)`;
+    const deg = (chance / 100) * 360;
+    wheel.style.background = `conic-gradient(#ff4500 0deg ${deg}deg, #1e1e1e ${deg}deg 360deg)`;
 }
 
+// Кнопки 70/50/30 — подбирают цель с ближайшим шансом
+function setChance(percent) {
+    const current = ownedRanks.length ? Math.min(...ownedRanks) : 0;
+    let best = null;
+    let bestDiff = 1000;
+    for (let i = current + 1; i < ranks.length; i++) {
+        const ch = Math.round((ranks[current].price / ranks[i].price) * 100);
+        const diff = Math.abs(ch - percent);
+        if (diff < bestDiff) { bestDiff = diff; best = i; }
+    }
+    if (best !== null) {
+        targetIndex = best;
+        updateUI();
+    }
+}
+
+// Апгрейд
 function upgrade() {
-    const targetIndex = parseInt(document.getElementById('targetRank').value);
-
-    if (targetIndex <= currentRank) {
-        alert('Целевое воинское звание должно быть выше текущего!');
+    const current = ownedRanks.length ? Math.min(...ownedRanks) : 0;
+    if (targetIndex <= current) {
+        alert('Выбери цель выше текущего звания!');
         return;
     }
-
-    const currentPrice = ranks[currentRank].price;
     const targetPrice = ranks[targetIndex].price;
-    const chance = Math.round((currentPrice / targetPrice) * 100);
-
     if (balance < targetPrice) {
-        alert('Недостаточно контрактов для апгрейда!');
+        alert('Недостаточно контрактов!');
         return;
     }
+
+    const chance = Math.round((ranks[current].price / targetPrice) * 100);
 
     const arrow = document.getElementById('arrow');
     const spin = Math.floor(Math.random() * 360) + 720;
@@ -113,66 +182,71 @@ function upgrade() {
 
     setTimeout(() => {
         const success = Math.random() * 100 < chance;
-        const fromName = ranks[currentRank].name;
-
         if (success) {
-            currentRank = targetIndex;
             balance -= targetPrice;
-            history.unshift({ from: fromName, to: ranks[targetIndex].name, result: 'Успех', time: new Date().toLocaleString() });
+            if (!ownedRanks.includes(targetIndex)) ownedRanks.push(targetIndex);
+            history.unshift({
+                from: ranks[current].name,
+                to: ranks[targetIndex].name,
+                result: 'Успех',
+                time: new Date().toLocaleString()
+            });
         } else {
-            balance -= currentPrice;
-            history.unshift({ from: fromName, to: ranks[targetIndex].name, result: 'Провал', time: new Date().toLocaleString() });
+            balance -= ranks[current].price;
+            history.unshift({
+                from: ranks[current].name,
+                to: ranks[targetIndex].name,
+                result: 'Провал',
+                time: new Date().toLocaleString()
+            });
         }
-
         saveState();
         updateUI();
-        updateHistoryList();
+        renderHistory();
     }, 2000);
 }
 
+// История
 function openHistory() {
     document.getElementById('historyModal').style.display = 'block';
-    updateHistoryList();
+    renderHistory();
 }
-function closeHistory() { document.getElementById('historyModal').style.display = 'none'; }
-
-function updateHistoryList() {
-    const list = document.getElementById('historyList');
-    list.innerHTML = '';
-    history.forEach(item => {
+function closeHistory() {
+    document.getElementById('historyModal').style.display = 'none';
+}
+function renderHistory() {
+    const box = document.getElementById('historyList');
+    box.innerHTML = '';
+    history.forEach(h => {
         const p = document.createElement('p');
-        p.innerHTML = `${item.from} → ${item.to} — <span class="${item.result === 'Успех' ? 'success' : 'fail'}">${item.result}</span> (${item.time})`;
-        list.appendChild(p);
+        p.innerHTML = `${h.from} → ${h.to} — <span style="color:${h.result==='Успех'?'#2ecc71':'#e74c3c'}">${h.result}</span> (${h.time})`;
+        box.appendChild(p);
     });
 }
 
+// Контракты (заглушка)
 function renderContracts() {
-    const container = document.getElementById('contractsList');
-    container.innerHTML = '';
-    contracts.forEach((contract, index) => {
-        const div = document.createElement('div');
-        div.className = 'contract';
-        div.innerHTML = `
-            <div><strong>${contract.name}</strong><br><small>${contract.time}</small></div>
-            <div>+${contract.reward} контрактов <button onclick="signContract(${index})">Подписать</button></div>
-        `;
-        container.appendChild(div);
-    });
+    // уже в магазине вставляем, но можно оставить
 }
 
-function signContract(index) {
-    balance += contracts[index].reward;
-    saveState();
-    updateUI();
-}
-
+// Сброс по логотипу
 function resetToMain() {
-    currentRank = 0;
-    saveState();
-    updateUI();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Вкладки
+function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    if (tab === 'inventory') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('inventoryTab').classList.add('active');
+    } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('shopTab').classList.add('active');
+    }
+}
+
+// Инициализация
 loadState();
 updateUI();
-renderContracts();
