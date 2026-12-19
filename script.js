@@ -10,95 +10,140 @@ const ranks = [
     { name: 'Легенда', price: 256 }
 ];
 
-let balance = parseInt(localStorage.getItem('sv_balance') || '5');
-let currentRank = parseInt(localStorage.getItem('sv_current') || '0');
+let balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '5'));
+let ownedRanks = JSON.parse(localStorage.getItem('sv_owned') || '[0]');
+let currentRank = Math.min(...ownedRanks);
 let history = JSON.parse(localStorage.getItem('sv_history') || '[]');
-let spinAngle = 0;
 
-document.getElementById('balance').textContent = balance;
-
-const currentSelect = document.getElementById('currentRank');
 const targetSelect = document.getElementById('targetRank');
 
-function initSelects() {
-    currentSelect.innerHTML = '';
+function save() {
+    balance = Math.max(0, balance);
+    localStorage.setItem('sv_balance', balance);
+    localStorage.setItem('sv_owned', JSON.stringify(ownedRanks));
+    localStorage.setItem('sv_history', JSON.stringify(history));
+    document.getElementById('balance').textContent = balance;
+}
+
+function updateBalanceFromStorage() {
+    balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '0'));
+    document.getElementById('balance').textContent = balance;
+    renderShop();
+}
+
+function renderInventory() {
+    const box = document.getElementById('inventoryList');
+    box.innerHTML = '';
+    ownedRanks.forEach(i => {
+        const div = document.createElement('div');
+        div.className = 'rank-card';
+        div.innerHTML = `<span>${ranks[i].name}</span>`;
+        box.appendChild(div);
+    });
+    if (ownedRanks.length === 0) box.innerHTML = '<p>Пусто</p>';
+}
+
+function renderShop() {
+    const box = document.getElementById('shopList');
+    box.innerHTML = '';
+    ranks.forEach((r, i) => {
+        const owned = ownedRanks.includes(i);
+        const div = document.createElement('div');
+        div.className = 'rank-card';
+        div.innerHTML = `
+            <span>${r.name}</span>
+            <button onclick="buyRank(${i})" ${owned || balance < r.price ? 'disabled' : ''}>
+                ${owned ? 'Куплено' : 'Купить ' + r.price}
+            </button>`;
+        box.appendChild(div);
+    });
+}
+
+function buyRank(i) {
+    if (ownedRanks.includes(i) || balance < ranks[i].price) return;
+    balance -= ranks[i].price;
+    ownedRanks.push(i);
+    save();
+    updateAll();
+}
+
+function renderTargets() {
     targetSelect.innerHTML = '';
     ranks.forEach((r, i) => {
-        currentSelect.add(new Option(r.name, i));
+        if (i <= currentRank) return;
         targetSelect.add(new Option(r.name, i));
     });
-    currentSelect.value = currentRank;
-    targetSelect.value = Math.min(currentRank + 1, ranks.length - 1);
+    if (targetSelect.options.length === 0) {
+        targetSelect.add(new Option('Максимум достигнут', currentRank));
+    }
 }
 
 function updateChance() {
-    const c = parseInt(currentSelect.value);
     const t = parseInt(targetSelect.value);
     const chanceEl = document.getElementById('chanceText');
     const wheel = document.getElementById('wheel');
 
-    if (t <= c) {
+    if (t <= currentRank) {
         chanceEl.textContent = '0%';
         wheel.style.background = 'conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg)';
         return;
     }
 
-    const chance = Math.min(Math.round((ranks[c].price / ranks[t].price) * 100), 100);
+    const chance = Math.min(Math.round((ranks[currentRank].price / ranks[t].price) * 100), 100);
     chanceEl.textContent = chance + '%';
     const deg = (chance / 100) * 360;
     wheel.style.background = `conic-gradient(#ff4500 0deg ${deg}deg, #1e1e1e ${deg}deg 360deg)`;
 }
 
-currentSelect.onchange = () => {
-    currentRank = parseInt(currentSelect.value);
-    localStorage.setItem('sv_current', currentRank);
-    updateChance();
-};
-targetSelect.onchange = updateChance;
-
 function upgrade() {
-    const c = parseInt(currentSelect.value);
     const t = parseInt(targetSelect.value);
-
-    if (t <= c) { alert('Целевое звание должно быть выше!'); return; }
+    if (t <= currentRank) { alert('Выбери цель выше!'); return; }
     const price = ranks[t].price;
     if (balance < price) { alert('Недостаточно контрактов!'); return; }
 
-    const chance = Math.round((ranks[c].price / price) * 100);
+    const chance = Math.round((ranks[currentRank].price / price) * 100);
     const arrow = document.getElementById('arrow');
+    const wheel = document.getElementById('wheel');
 
-    spinAngle += 1440 + Math.floor(Math.random() * 360);
-    arrow.style.transform = `translate(-50%, -50%) rotate(${spinAngle}deg)`;
+    // Подбрасывание (монетка): быстрый поворот и возврат
+    arrow.style.transition = 'transform 1.2s ease-out';
+    arrow.style.transform = 'translate(-50%, -50%) rotate(720deg)';
 
     setTimeout(() => {
         const success = Math.random() * 100 < chance;
         if (success) {
             balance -= price;
-            localStorage.setItem('sv_current', t);
+            if (!ownedRanks.includes(t)) ownedRanks.push(t);
             currentRank = t;
-            currentSelect.value = t;
-            targetSelect.value = Math.min(t + 1, ranks.length - 1);
             history.unshift({
-                from: ranks[c].name,
+                from: ranks[currentRank].name,
                 to: ranks[t].name,
                 result: 'Успех',
                 time: new Date().toLocaleString()
             });
+            alert('100'); // уведомление при выигрыше
         } else {
-            balance -= ranks[c].price;
+            balance -= ranks[currentRank].price;
             history.unshift({
-                from: ranks[c].name,
+                from: ranks[currentRank].name,
                 to: ranks[t].name,
                 result: 'Провал',
                 time: new Date().toLocaleString()
             });
+            alert('200'); // уведомление при проигрыше
         }
-        localStorage.setItem('sv_balance', balance);
-        localStorage.setItem('sv_history', JSON.stringify(history));
-        document.getElementById('balance').textContent = balance;
-        updateChance();
+        save();
+        updateAll();
         renderHistory();
-    }, 2500);
+    }, 1200);
+}
+
+function updateAll() {
+    renderInventory();
+    renderShop();
+    renderTargets();
+    updateChance();
+    document.getElementById('balance').textContent = balance;
 }
 
 function openHistory() {
@@ -111,10 +156,7 @@ function closeHistory() {
 function renderHistory() {
     const box = document.getElementById('historyList');
     box.innerHTML = '';
-    if (history.length === 0) {
-        box.innerHTML = '<p>Пока пусто</p>';
-        return;
-    }
+    if (history.length === 0) { box.innerHTML = '<p>Пока пусто</p>'; return; }
     history.forEach(h => {
         const p = document.createElement('p');
         p.innerHTML = `${h.from} → ${h.to} — <span style="color:${h.result === 'Успех' ? '#2ecc71' : '#e74c3c'}">${h.result}</span> <small>(${h.time})</small>`;
@@ -126,6 +168,14 @@ function resetToMain() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-initSelects();
-updateChance();
+// Слушаем изменения localStorage (когда возвращаемся с контрактов)
+window.addEventListener('storage', (e) => {
+    if (e.key === 'sv_balance') updateBalanceFromStorage();
+});
+
+// Инициализация
+updateAll();
 renderHistory();
+
+// Периодически обновляем баланс при возврате на вкладку
+setInterval(updateBalanceFromStorage, 1000);
