@@ -19,23 +19,31 @@
     <main>
         <div class="chance-display">Шанс успеха: <span id="chanceText">0%</span></div>
 
-        <div class="wheel-container">
+        <div class="wheel-container" id="wheelContainer">
             <div class="wheel" id="wheel"></div>
             <div class="arrow" id="arrow">▲</div>
         </div>
 
-        <div class="controls">
-            <div class="select-group">
-                <label>Текущее звание</label>
-                <select id="currentRank"></select>
+        <div class="game-panels">
+            <!-- Инвентарь -->
+            <div class="panel">
+                <h3>Инвентарь</h3>
+                <div id="inventoryList"></div>
             </div>
-            <div class="select-group">
-                <label>Целевое звание</label>
+
+            <!-- Магазин -->
+            <div class="panel">
+                <h3>Магазин</h3>
+                <div id="shopList"></div>
+            </div>
+
+            <!-- Цель апгрейда -->
+            <div class="panel">
+                <h3>Цель апгрейда</h3>
                 <select id="targetRank"></select>
+                <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
             </div>
         </div>
-
-        <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
     </main>
 
     <div id="historyModal" class="modal">
