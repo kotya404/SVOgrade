@@ -16,8 +16,6 @@ let currentRank = Math.min(...ownedRanks);
 let targetIndex = null;
 let history = JSON.parse(localStorage.getItem('sv_history') || '[]');
 
-const targetList = document.getElementById('targetList');
-
 function save() {
     balance = Math.max(0, balance);
     localStorage.setItem('sv_balance', balance);
@@ -26,7 +24,6 @@ function save() {
     document.getElementById('balance').textContent = balance;
 }
 
-// --- Инвентарь ---
 function renderInventory() {
     const box = document.getElementById('inventoryList');
     box.innerHTML = '';
@@ -34,17 +31,12 @@ function renderInventory() {
         const div = document.createElement('div');
         div.className = 'rank-card' + (i === currentRank ? ' selected' : '');
         div.innerHTML = `<span>${ranks[i].icon} ${ranks[i].name}</span><span style="color:#ffd700">${ranks[i].price} к.</span>`;
-        div.onclick = () => {
-            currentRank = i;
-            renderInventory();
-            updateChance();
-        };
+        div.onclick = () => { currentRank = i; renderInventory(); updateChance(); };
         box.appendChild(div);
     });
     if (ownedRanks.length === 0) box.innerHTML = '<p>Пусто</p>';
 }
 
-// --- Магазин ---
 function renderShop() {
     const box = document.getElementById('shopList');
     box.innerHTML = '';
@@ -52,8 +44,7 @@ function renderShop() {
         const owned = ownedRanks.includes(i);
         const div = document.createElement('div');
         div.className = 'rank-card';
-        div.innerHTML = `
-            <span>${r.icon} ${r.name}</span>
+        div.innerHTML = `<span>${r.icon} ${r.name}</span>
             <button onclick="buyRank(${i})" ${owned || balance < r.price ? 'disabled' : ''}>
                 ${owned ? 'Куплено' : 'Купить ' + r.price}
             </button>`;
@@ -69,28 +60,20 @@ function buyRank(i) {
     updateAll();
 }
 
-// --- Цель апгрейда ---
 function renderTargets() {
-    targetList.innerHTML = '';
+    const list = document.getElementById('targetList');
+    list.innerHTML = '';
     ranks.forEach((r, i) => {
-        if (ownedRanks.includes(i)) return;
-        if (i <= currentRank) return;
+        if (ownedRanks.includes(i) || i <= currentRank) return;
         const div = document.createElement('div');
         div.className = 'rank-card' + (i === targetIndex ? ' selected' : '');
         div.innerHTML = `<span>${r.icon} ${r.name}</span><span style="color:#ffd700">${r.price} к.</span>`;
-        div.onclick = () => {
-            targetIndex = i;
-            renderTargets();
-            updateChance();
-        };
-        targetList.appendChild(div);
+        div.onclick = () => { targetIndex = i; renderTargets(); updateChance(); };
+        list.appendChild(div);
     });
-    if (targetList.children.length === 0) {
-        targetList.innerHTML = '<p>Нет доступных целей</p>';
-    }
+    if (list.children.length === 0) list.innerHTML = '<p>Нет целей</p>';
 }
 
-// --- Круг шанса ---
 function updateChance() {
     const circle = document.getElementById('chanceCircle');
     const chanceText = document.getElementById('chanceText');
@@ -111,12 +94,10 @@ function updateChance() {
     circle.style.background = `conic-gradient(#ff4500 0deg ${deg}deg, #1e1e1e ${deg}deg 360deg)`;
 }
 
-// --- Уведомления ---
 function showNotif(title, sub, type) {
     const box = document.getElementById('notifBox');
     const notif = document.createElement('div');
     notif.className = 'notif ' + type;
-    notif.style.position = 'relative';
     notif.innerHTML = `
         <div class="notif-title">${title}</div>
         <div class="notif-sub">${sub}</div>
@@ -126,14 +107,12 @@ function showNotif(title, sub, type) {
     box.appendChild(notif);
 
     requestAnimationFrame(() => notif.classList.add('show'));
-
     setTimeout(() => {
         notif.classList.remove('show');
         setTimeout(() => notif.remove(), 400);
     }, 3000);
 }
 
-// --- Вспышка ---
 function flash(type) {
     const overlay = document.createElement('div');
     overlay.className = 'flash-overlay ' + type;
@@ -145,7 +124,6 @@ function flash(type) {
     }, 400);
 }
 
-// --- Апгрейд ---
 function upgrade() {
     if (targetIndex === null || targetIndex <= currentRank) {
         showNotif('Ошибка', 'Выбери цель апгрейда', 'lose');
@@ -166,10 +144,9 @@ function upgrade() {
             balance -= price;
             if (!ownedRanks.includes(targetIndex)) ownedRanks.push(targetIndex);
             currentRank = targetIndex;
-            targetIndex = null;
             history.unshift({
                 from: ranks[currentRank].name,
-                to: ranks[targetIndex] ? ranks[targetIndex].name : '—',
+                to: ranks[targetIndex].name,
                 result: 'Успех',
                 time: new Date().toLocaleString()
             });
@@ -190,13 +167,13 @@ function upgrade() {
             circle.classList.add('lose');
             setTimeout(() => circle.classList.remove('lose'), 500);
         }
+        targetIndex = null;
         save();
         updateAll();
         renderHistory();
     }, 500);
 }
 
-// --- Обновление ---
 function updateAll() {
     renderInventory();
     renderShop();
@@ -205,7 +182,6 @@ function updateAll() {
     document.getElementById('balance').textContent = balance;
 }
 
-// --- Вкладки ---
 function switchPanel(tab) {
     const tabInv = document.getElementById('tabInv');
     const tabShop = document.getElementById('tabShop');
@@ -221,7 +197,6 @@ function switchPanel(tab) {
     }
 }
 
-// --- История ---
 function openHistory() {
     document.getElementById('historyModal').style.display = 'block';
     renderHistory();
@@ -240,11 +215,6 @@ function renderHistory() {
     });
 }
 
-function resetToMain() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// --- Обновление баланса при возврате с контрактов ---
 window.addEventListener('storage', (e) => {
     if (e.key === 'sv_balance') {
         balance = Math.max(0, parseInt(e.newValue || '0'));
@@ -253,6 +223,5 @@ window.addEventListener('storage', (e) => {
     }
 });
 
-// --- Инициализация ---
 updateAll();
 renderHistory();
