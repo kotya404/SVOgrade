@@ -45,10 +45,6 @@
             balance += contracts[i].reward;
             localStorage.setItem('sv_balance', balance);
             document.getElementById('balance').textContent = balance;
-            // Обновляем баланс в родительском окне (если открыто)
-            if (window.opener) {
-                try { window.opener.updateBalanceFromStorage(); } catch (e) {}
-            }
         }
     </script>
 </body>
