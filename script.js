@@ -17,6 +17,7 @@ let history = JSON.parse(localStorage.getItem('sv_history') || '[]');
 
 const targetSelect = document.getElementById('targetRank');
 
+// --- Сохранение ---
 function save() {
     balance = Math.max(0, balance);
     localStorage.setItem('sv_balance', balance);
@@ -25,24 +26,20 @@ function save() {
     document.getElementById('balance').textContent = balance;
 }
 
-function updateBalanceFromStorage() {
-    balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '0'));
-    document.getElementById('balance').textContent = balance;
-    renderShop();
-}
-
+// --- Инвентарь ---
 function renderInventory() {
     const box = document.getElementById('inventoryList');
     box.innerHTML = '';
     ownedRanks.forEach(i => {
         const div = document.createElement('div');
         div.className = 'rank-card';
-        div.innerHTML = `<span>${ranks[i].name}</span>`;
+        div.innerHTML = `<span>${ranks[i].name}</span><span style="color:#ffd700">${ranks[i].price} к.</span>`;
         box.appendChild(div);
     });
     if (ownedRanks.length === 0) box.innerHTML = '<p>Пусто</p>';
 }
 
+// --- Магазин ---
 function renderShop() {
     const box = document.getElementById('shopList');
     box.innerHTML = '';
@@ -67,6 +64,7 @@ function buyRank(i) {
     updateAll();
 }
 
+// --- Цель апгрейда ---
 function renderTargets() {
     targetSelect.innerHTML = '';
     ranks.forEach((r, i) => {
@@ -78,6 +76,7 @@ function renderTargets() {
     }
 }
 
+// --- Шанс и цвет колеса ---
 function updateChance() {
     const t = parseInt(targetSelect.value);
     const chanceEl = document.getElementById('chanceText');
@@ -95,6 +94,30 @@ function updateChance() {
     wheel.style.background = `conic-gradient(#ff4500 0deg ${deg}deg, #1e1e1e ${deg}deg 360deg)`;
 }
 
+targetSelect.onchange = updateChance;
+
+// --- Уведомление ---
+function showNotif(title, sub, type) {
+    const notif = document.getElementById('notif');
+    document.getElementById('notifTitle').textContent = title;
+    document.getElementById('notifSub').textContent = sub;
+    notif.className = 'notif ' + type;
+    setTimeout(() => notif.classList.add('hidden'), 2500);
+}
+
+// --- Вспышка ---
+function flash(type) {
+    const overlay = document.createElement('div');
+    overlay.className = 'flash-overlay ' + type;
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('show'));
+    setTimeout(() => {
+        overlay.classList.remove('show');
+        setTimeout(() => overlay.remove(), 300);
+    }, 400);
+}
+
+// --- Апгрейд ---
 function upgrade() {
     const t = parseInt(targetSelect.value);
     if (t <= currentRank) { alert('Выбери цель выше!'); return; }
@@ -102,14 +125,17 @@ function upgrade() {
     if (balance < price) { alert('Недостаточно контрактов!'); return; }
 
     const chance = Math.round((ranks[currentRank].price / price) * 100);
-    const arrow = document.getElementById('arrow');
-    const wheel = document.getElementById('wheel');
+    const orbit = document.getElementById('arrowOrbit');
+    const container = document.getElementById('wheelContainer');
 
-    // Подбрасывание (монетка): быстрый поворот и возврат
-    arrow.style.transition = 'transform 1.2s ease-out';
-    arrow.style.transform = 'translate(-50%, -50%) rotate(720deg)';
+    // Крутим стрелку ВОКРУГ колеса
+    orbit.style.transition = 'transform 2.2s cubic-bezier(.22,1,.36,1)';
+    orbit.style.transform = 'rotate(1080deg)';
 
     setTimeout(() => {
+        orbit.style.transition = 'none';
+        orbit.style.transform = 'rotate(0deg)';
+
         const success = Math.random() * 100 < chance;
         if (success) {
             balance -= price;
@@ -121,7 +147,10 @@ function upgrade() {
                 result: 'Успех',
                 time: new Date().toLocaleString()
             });
-            alert('100'); // уведомление при выигрыше
+            showNotif('100', 'Победа', 'win');
+            flash('win');
+            container.classList.add('win');
+            setTimeout(() => container.classList.remove('win'), 500);
         } else {
             balance -= ranks[currentRank].price;
             history.unshift({
@@ -130,14 +159,18 @@ function upgrade() {
                 result: 'Провал',
                 time: new Date().toLocaleString()
             });
-            alert('200'); // уведомление при проигрыше
+            showNotif('200', 'Проигрыш', 'lose');
+            flash('lose');
+            container.classList.add('lose');
+            setTimeout(() => container.classList.remove('lose'), 500);
         }
         save();
         updateAll();
         renderHistory();
-    }, 1200);
+    }, 2200);
 }
 
+// --- Обновление всего ---
 function updateAll() {
     renderInventory();
     renderShop();
@@ -146,6 +179,23 @@ function updateAll() {
     document.getElementById('balance').textContent = balance;
 }
 
+// --- Вкладки Инвентарь/Магазин ---
+function switchPanel(tab) {
+    const tabInv = document.getElementById('tabInv');
+    const tabShop = document.getElementById('tabShop');
+    const inv = document.getElementById('inventoryList');
+    const shop = document.getElementById('shopList');
+
+    if (tab === 'inventory') {
+        tabInv.classList.add('active'); tabShop.classList.remove('active');
+        inv.classList.add('active'); shop.classList.remove('active');
+    } else {
+        tabShop.classList.add('active'); tabInv.classList.remove('active');
+        shop.classList.add('active'); inv.classList.remove('active');
+    }
+}
+
+// --- История ---
 function openHistory() {
     document.getElementById('historyModal').style.display = 'block';
     renderHistory();
@@ -168,14 +218,15 @@ function resetToMain() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Слушаем изменения localStorage (когда возвращаемся с контрактов)
+// --- Обновление баланса при возврате с контрактов ---
 window.addEventListener('storage', (e) => {
-    if (e.key === 'sv_balance') updateBalanceFromStorage();
+    if (e.key === 'sv_balance') {
+        balance = Math.max(0, parseInt(e.newValue || '0'));
+        document.getElementById('balance').textContent = balance;
+        renderShop();
+    }
 });
 
-// Инициализация
+// --- Инициализация ---
 updateAll();
 renderHistory();
-
-// Периодически обновляем баланс при возврате на вкладку
-setInterval(updateBalanceFromStorage, 1000);
