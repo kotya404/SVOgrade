@@ -27,7 +27,7 @@
             { name: 'Спецоперация', reward: 5, time: '1 час' }
         ];
 
-        let balance = parseInt(localStorage.getItem('sv_balance') || '5');
+        let balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '5'));
         document.getElementById('balance').textContent = balance;
 
         const container = document.getElementById('contractsList');
@@ -45,6 +45,10 @@
             balance += contracts[i].reward;
             localStorage.setItem('sv_balance', balance);
             document.getElementById('balance').textContent = balance;
+            // Обновляем баланс в родительском окне (если открыто)
+            if (window.opener) {
+                try { window.opener.updateBalanceFromStorage(); } catch (e) {}
+            }
         }
     </script>
 </body>
