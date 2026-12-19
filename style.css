@@ -5,6 +5,20 @@ body {
     min-height:100vh; display:flex; flex-direction:column;
 }
 
+/* Уведомления */
+.notif {
+    position:fixed; top:15px; left:15px; z-index:999;
+    padding:12px 18px; border-radius:10px;
+    color:#fff; font-weight:bold;
+    box-shadow:0 4px 20px rgba(0,0,0,.6);
+    transition:opacity .4s, transform .4s;
+}
+.notif.hidden { opacity:0; transform:translateY(-20px); pointer-events:none; }
+.notif.win { background:#2ecc71; }
+.notif.lose { background:#e74c3c; }
+.notif-title { font-size:24px; }
+.notif-sub { font-size:13px; opacity:.9; }
+
 header {
     display:flex; justify-content:space-between; align-items:center;
     padding:10px 15px; background:#1e1e1e; border-bottom:2px solid #ff4500;
@@ -19,7 +33,6 @@ header {
     font-size:14px;
 }
 .nav-btn:hover { background:#ff6a00; }
-
 .balance { color:#ffd700; font-weight:bold; }
 
 main {
@@ -28,31 +41,46 @@ main {
     max-width:1100px; margin:0 auto; width:100%;
 }
 
-.chance-display { font-size:22px; font-weight:bold; }
-#chanceText { color:#ffd700; }
+/* Колесо + стрелка */
+.wheel-wrapper { display:flex; flex-direction:column; align-items:center; gap:10px; }
 
 .wheel-container {
     position:relative; width:220px; height:220px;
+    transition: transform .3s;
 }
 .wheel {
     width:100%; height:100%; border-radius:50%;
     border:5px solid #ff4500;
     background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
     transition: background .5s;
-    box-shadow: 0 0 30px rgba(255,69,0,.4);
-}
-.arrow {
-    position:absolute; top:50%; left:50%;
-    font-size:32px; color:#fff; text-shadow:0 0 10px #000;
-    transform-origin: center center;
-    transform: translate(-50%, -50%) rotate(0deg);
-    transition: transform 2.5s cubic-bezier(.22,1,.36,1);
-    pointer-events:none;
-    z-index:10;
+    box-shadow:0 0 30px rgba(255,69,0,.4);
 }
 
+/* Орбита стрелки */
+.arrow-orbit {
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transform-origin:center center;
+    transition: transform 2.2s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+}
+.arrow {
+    position:absolute;
+    top:-14px;
+    font-size:28px;
+    color:#fff;
+    text-shadow:0 0 10px #000;
+}
+
+.chance-display { font-size:20px; font-weight:bold; }
+#chanceText { color:#ffd700; }
+
+/* Панели */
 .game-panels {
-    display:grid; grid-template-columns:repeat(3, 1fr);
+    display:grid; grid-template-columns:1fr 1fr;
     gap:15px; width:100%;
 }
 .panel {
@@ -60,6 +88,16 @@ main {
     border:1px solid #333;
 }
 .panel h3 { color:#ff4500; margin-bottom:10px; font-size:18px; }
+
+.panel-tabs { display:flex; gap:6px; margin-bottom:10px; }
+.tab {
+    flex:1; background:#2a2a2a; border:none; color:#fff;
+    padding:8px; border-radius:6px; cursor:pointer;
+}
+.tab.active { background:#ff4500; font-weight:bold; }
+
+.tab-content { display:none; }
+.tab-content.active { display:block; }
 
 .rank-card {
     display:flex; justify-content:space-between; align-items:center;
@@ -76,7 +114,6 @@ select {
     width:100%; padding:8px; background:#2a2a2a; color:#fff;
     border:1px solid #ff4500; border-radius:6px; margin-bottom:10px;
 }
-
 #upgradeBtn {
     width:100%; padding:10px; font-size:16px; font-weight:bold;
     background:#ff4500; border:none; border-radius:8px; color:#fff;
@@ -84,6 +121,7 @@ select {
 }
 #upgradeBtn:hover { background:#ff6a00; }
 
+/* Модалка */
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:100; }
 .modal-content {
     background:#1e1e1e; margin:15% auto; padding:15px;
@@ -104,6 +142,31 @@ h1 { color:#ff4500; margin-bottom:10px; }
     background:#2ecc71; border:none; color:#fff; padding:8px 14px;
     border-radius:6px; font-weight:bold; cursor:pointer;
 }
+
+/* Анимации */
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+.wheel-container.lose { animation: shake .4s; }
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+.wheel-container.win { animation: pop .5s; }
+
+.flash-overlay {
+    position:fixed; inset:0; z-index:998; pointer-events:none;
+    opacity:0; transition:opacity .3s;
+}
+.flash-overlay.win { background:rgba(46,204,113,.25); }
+.flash-overlay.lose { background:rgba(231,76,60,.25); }
+.flash-overlay.show { opacity:1; }
 
 @media (max-width:768px) {
     .game-panels { grid-template-columns:1fr; }
