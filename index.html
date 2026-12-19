@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <div class="logo" onclick="resetToMain()">SvoGrade ⚡</div>
+        <div class="logo">SvoGrade ⚡</div>
         <div class="header-right">
             <a href="contracts.html" class="nav-btn">Контракты</a>
             <button class="nav-btn" onclick="openHistory()">История</button>
@@ -17,8 +17,8 @@
     </header>
 
     <main>
-        <!-- Левая панель: инвентарь / магазин -->
-        <div class="panel left-panel">
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <div class="panel">
             <div class="panel-tabs">
                 <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
                 <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
@@ -27,7 +27,7 @@
             <div id="shopList" class="tab-content"></div>
         </div>
 
-        <!-- Центр: круг шанса -->
+        <!-- ЦЕНТР -->
         <div class="center-panel">
             <div class="chance-circle" id="chanceCircle">
                 <div class="chance-inner">
@@ -39,17 +39,15 @@
             <button id="upgradeBtn" onclick="upgrade()">УЛУЧШИТЬ</button>
         </div>
 
-        <!-- Правая панель: цель -->
-        <div class="panel right-panel">
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <div class="panel">
             <h3>Цель апгрейда</h3>
             <div id="targetList"></div>
         </div>
     </main>
 
-    <!-- Красивые уведомления -->
     <div id="notifBox" class="notif-box"></div>
 
-    <!-- История -->
     <div id="historyModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHistory()">&times;</span>
