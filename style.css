@@ -7,159 +7,126 @@ body {
 
 header {
     display:flex; justify-content:space-between; align-items:center;
-    padding:10px 15px; background:#1e1e1e; border-bottom:2px solid #ff4500;
-    flex-wrap:wrap; gap:8px;
+    padding:12px 20px; background:#1e1e1e; border-bottom:2px solid #ff4500;
 }
-.logo { font-size:22px; font-weight:bold; color:#ff4500; cursor:pointer; }
-.header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.logo { font-size:24px; font-weight:bold; color:#ff4500; }
+.header-right { display:flex; align-items:center; gap:12px; }
 
 .nav-btn {
-    background:#ff4500; border:none; color:#fff; padding:6px 12px;
+    background:#ff4500; border:none; color:#fff; padding:8px 14px;
     border-radius:6px; font-weight:bold; cursor:pointer; text-decoration:none;
     font-size:14px;
 }
 .nav-btn:hover { background:#ff6a00; }
-.balance { color:#ffd700; font-weight:bold; }
+.balance { color:#ffd700; font-weight:bold; font-size:18px; }
 
 main {
     flex:1; display:grid;
-    grid-template-columns: 1fr 1.3fr 1fr;
-    gap:15px; padding:15px;
-    max-width:1200px; margin:0 auto; width:100%;
+    grid-template-columns: 300px 1fr 300px;
+    gap:20px; padding:20px;
+    max-width:1300px; margin:0 auto; width:100%;
+    align-items:start;
 }
 
-/* Панели */
 .panel {
-    background:#1e1e1e; padding:12px; border-radius:10px;
+    background:#1e1e1e; padding:15px; border-radius:12px;
     border:1px solid #333;
 }
-.panel h3 { color:#ff4500; margin-bottom:10px; font-size:18px; }
+.panel h3 { color:#ff4500; margin-bottom:12px; font-size:18px; }
 
-.panel-tabs { display:flex; gap:6px; margin-bottom:10px; }
+.panel-tabs { display:flex; gap:6px; margin-bottom:12px; }
 .tab {
     flex:1; background:#2a2a2a; border:none; color:#fff;
-    padding:8px; border-radius:6px; cursor:pointer;
+    padding:8px; border-radius:6px; cursor:pointer; font-weight:bold;
 }
-.tab.active { background:#ff4500; font-weight:bold; }
+.tab.active { background:#ff4500; }
 
 .tab-content { display:none; }
 .tab-content.active { display:block; }
 
 .rank-card {
     display:flex; justify-content:space-between; align-items:center;
-    padding:6px 8px; background:#2a2a2a; border-radius:6px;
-    margin-bottom:5px; font-size:13px; cursor:pointer;
-    border:1px solid transparent;
+    padding:8px 10px; background:#2a2a2a; border-radius:8px;
+    margin-bottom:6px; font-size:14px; cursor:pointer;
+    border:1px solid transparent; transition:.2s;
 }
 .rank-card:hover { border-color:#ff4500; }
 .rank-card.selected { border-color:#ffd700; background:#333; }
 .rank-card button {
-    background:#2ecc71; border:none; color:#fff; padding:4px 8px;
-    border-radius:5px; font-weight:bold; cursor:pointer; font-size:12px;
+    background:#2ecc71; border:none; color:#fff; padding:5px 10px;
+    border-radius:6px; font-weight:bold; cursor:pointer; font-size:12px;
 }
 .rank-card button:disabled { background:#555; cursor:not-allowed; }
 
-/* Центр */
 .center-panel {
     display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:15px;
+    align-items:center; justify-content:center; gap:20px;
 }
 
 .chance-circle {
-    position:relative;
-    width:260px; height:260px;
+    width:280px; height:280px;
     border-radius:50%;
     background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
-    border:5px solid #ff4500;
-    box-shadow:0 0 40px rgba(255,69,0,.4);
+    border:6px solid #ff4500;
+    box-shadow:0 0 50px rgba(255,69,0,.35);
     display:flex; align-items:center; justify-content:center;
     transition: background .5s;
 }
 .chance-inner {
-    width:200px; height:200px;
+    width:210px; height:210px;
     border-radius:50%;
     background:#1a1a1a;
     display:flex; flex-direction:column;
     align-items:center; justify-content:center;
     border:3px solid #333;
-    text-align:center;
 }
-.chance-icon { font-size:40px; }
-.chance-value { font-size:36px; font-weight:bold; color:#fff; }
-.chance-sub { font-size:11px; color:#aaa; margin-top:4px; }
+.chance-icon { font-size:46px; }
+.chance-value { font-size:38px; font-weight:bold; }
+.chance-sub { font-size:11px; color:#aaa; margin-top:6px; }
 
 #upgradeBtn {
-    width:100%; max-width:260px;
-    padding:12px; font-size:18px; font-weight:bold;
-    background:#ff4500; border:none; border-radius:8px; color:#fff;
+    width:280px; padding:14px; font-size:18px; font-weight:bold;
+    background:#ff4500; border:none; border-radius:10px; color:#fff;
     cursor:pointer; transition:.2s;
 }
-#upgradeBtn:hover { background:#ff6a00; transform:scale(1.02); }
+#upgradeBtn:hover { background:#ff6a00; transform:scale(1.03); }
 
 /* Уведомления */
 .notif-box {
-    position:fixed; top:15px; left:15px; z-index:999;
+    position:fixed; top:70px; left:20px; z-index:999;
     display:flex; flex-direction:column; gap:10px;
 }
 .notif {
-    background:#222; border-radius:10px; padding:12px 16px;
-    min-width:240px; color:#fff;
-    box-shadow:0 4px 20px rgba(0,0,0,.6);
+    background:#1e1e1e; border-radius:10px; padding:14px 18px;
+    min-width:260px; color:#fff;
+    box-shadow:0 6px 25px rgba(0,0,0,.6);
     border-left:6px solid #fff;
-    transform:translateX(-120%);
-    opacity:0;
+    opacity:0; transform:translateX(-120%);
     transition:all .4s cubic-bezier(.22,1,.36,1);
+    position:relative;
 }
-.notif.show { transform:translateX(0); opacity:1; }
+.notif.show { opacity:1; transform:translateX(0); }
 .notif.win { border-left-color:#2ecc71; }
 .notif.lose { border-left-color:#e74c3c; }
-.notif-title { font-size:22px; font-weight:bold; }
-.notif-sub { font-size:13px; opacity:.8; margin-top:2px; }
+.notif-title { font-size:26px; font-weight:bold; }
+.notif-sub { font-size:13px; opacity:.85; margin-top:2px; }
 .notif-close {
-    position:absolute; top:6px; right:10px;
-    cursor:pointer; color:#aaa; font-size:16px;
+    position:absolute; top:8px; right:12px;
+    cursor:pointer; color:#aaa; font-size:18px;
 }
 .notif-close:hover { color:#fff; }
 
 /* Модалка */
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:100; }
 .modal-content {
-    background:#1e1e1e; margin:15% auto; padding:15px;
-    width:90%; max-width:500px; border-radius:10px;
+    background:#1e1e1e; margin:15% auto; padding:20px;
+    width:90%; max-width:500px; border-radius:12px;
     border:2px solid #ff4500; max-height:70vh; overflow-y:auto;
 }
-.close { float:right; font-size:24px; cursor:pointer; color:#fff; }
+.close { float:right; font-size:26px; cursor:pointer; color:#fff; }
 #historyList p { padding:8px 0; border-bottom:1px solid #333; }
 
-h1 { color:#ff4500; margin-bottom:10px; }
-
-.contract {
-    display:flex; justify-content:space-between; align-items:center;
-    background:#1e1e1e; padding:12px; border-radius:8px;
-    border:1px solid #333; margin-bottom:10px;
-}
-.contract button {
-    background:#2ecc71; border:none; color:#fff; padding:8px 14px;
-    border-radius:6px; font-weight:bold; cursor:pointer;
-}
-
-/* Анимации */
-@keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
-}
-.chance-circle.lose { animation: shake .4s; }
-
-@keyframes pop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
-}
-.chance-circle.win { animation: pop .5s; }
-
+/* Вспышки */
 .flash-overlay {
     position:fixed; inset:0; z-index:998; pointer-events:none;
     opacity:0; transition:opacity .3s;
@@ -168,9 +135,27 @@ h1 { color:#ff4500; margin-bottom:10px; }
 .flash-overlay.lose { background:rgba(231,76,60,.2); }
 .flash-overlay.show { opacity:1; }
 
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+.chance-circle.lose { animation: shake .4s; }
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.chance-circle.win { animation: pop .5s; }
+
+/* Адаптив */
 @media (max-width:900px) {
     main { grid-template-columns:1fr; }
-    .chance-circle { width:200px; height:200px; }
-    .chance-inner { width:150px; height:150px; }
-    .chance-value { font-size:28px; }
+    .chance-circle { width:220px; height:220px; }
+    .chance-inner { width:160px; height:160px; }
+    .chance-value { font-size:30px; }
+    #upgradeBtn { width:220px; }
 }
