@@ -7,12 +7,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Уведомления -->
-    <div id="notif" class="notif hidden">
-        <div id="notifTitle" class="notif-title"></div>
-        <div id="notifSub" class="notif-sub"></div>
-    </div>
-
     <header>
         <div class="logo" onclick="resetToMain()">SvoGrade ⚡</div>
         <div class="header-right">
@@ -23,37 +17,39 @@
     </header>
 
     <main>
-        <div class="wheel-wrapper">
-            <div class="wheel-container" id="wheelContainer">
-                <div class="wheel" id="wheel"></div>
-                <!-- Стрелка вращается вокруг центра колеса -->
-                <div class="arrow-orbit" id="arrowOrbit">
-                    <div class="arrow" id="arrow">▲</div>
-                </div>
+        <!-- Левая панель: инвентарь / магазин -->
+        <div class="panel left-panel">
+            <div class="panel-tabs">
+                <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
+                <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
             </div>
-            <div class="chance-display">Шанс: <span id="chanceText">0%</span></div>
+            <div id="inventoryList" class="tab-content active"></div>
+            <div id="shopList" class="tab-content"></div>
         </div>
 
-        <div class="game-panels">
-            <!-- Инвентарь / Магазин -->
-            <div class="panel">
-                <div class="panel-tabs">
-                    <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
-                    <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
+        <!-- Центр: круг шанса -->
+        <div class="center-panel">
+            <div class="chance-circle" id="chanceCircle">
+                <div class="chance-inner">
+                    <div class="chance-icon" id="chanceIcon">🎖️</div>
+                    <div class="chance-value" id="chanceText">0.00%</div>
+                    <div class="chance-sub">ВЫБЕРИТЕ СТАВКУ</div>
                 </div>
-                <div id="inventoryList" class="tab-content active"></div>
-                <div id="shopList" class="tab-content"></div>
             </div>
+            <button id="upgradeBtn" onclick="upgrade()">УЛУЧШИТЬ</button>
+        </div>
 
-            <!-- Цель апгрейда -->
-            <div class="panel">
-                <h3>Цель апгрейда</h3>
-                <select id="targetRank"></select>
-                <button id="upgradeBtn" onclick="upgrade()">АПГРЕЙД</button>
-            </div>
+        <!-- Правая панель: цель -->
+        <div class="panel right-panel">
+            <h3>Цель апгрейда</h3>
+            <div id="targetList"></div>
         </div>
     </main>
 
+    <!-- Красивые уведомления -->
+    <div id="notifBox" class="notif-box"></div>
+
+    <!-- История -->
     <div id="historyModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHistory()">&times;</span>
