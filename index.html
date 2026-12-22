@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <div class="logo">SvoGrade ⚡</div>
+        <div class="logo">SvoGrade <span>⚡</span></div>
         <div class="header-right">
             <a href="contracts.html" class="nav-btn">Контракты</a>
             <button class="nav-btn" onclick="openHistory()">История</button>
@@ -17,33 +17,34 @@
     </header>
 
     <main>
-        <!-- ЛЕВАЯ КОЛОНКА -->
-        <div class="panel">
-            <div class="panel-tabs">
-                <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
-                <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
-            </div>
-            <div id="inventoryList" class="tab-content active"></div>
-            <div id="shopList" class="tab-content"></div>
-        </div>
-
-        <!-- ЦЕНТР -->
-        <div class="center-panel">
+        <!-- Верх: колесо по центру -->
+        <section class="wheel-section">
             <div class="chance-circle" id="chanceCircle">
                 <div class="chance-inner">
                     <div class="chance-icon" id="chanceIcon">🎖️</div>
                     <div class="chance-value" id="chanceText">0.00%</div>
-                    <div class="chance-sub">ВЫБЕРИТЕ СТАВКУ</div>
+                    <div class="chance-sub">ВЫБЕРИТЕ СТАВКУ И ЦЕЛЬ</div>
                 </div>
             </div>
             <button id="upgradeBtn" onclick="upgrade()">УЛУЧШИТЬ</button>
-        </div>
+        </section>
 
-        <!-- ПРАВАЯ КОЛОНКА -->
-        <div class="panel">
-            <h3>Цель апгрейда</h3>
-            <div id="targetList"></div>
-        </div>
+        <!-- Низ: слева инвентарь/магазин, справа цель -->
+        <section class="bottom-section">
+            <div class="panel left-panel">
+                <div class="panel-tabs">
+                    <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
+                    <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
+                </div>
+                <div id="inventoryList" class="tab-content active"></div>
+                <div id="shopList" class="tab-content"></div>
+            </div>
+
+            <div class="panel right-panel">
+                <h3>Цель апгрейда</h3>
+                <div id="targetList"></div>
+            </div>
+        </section>
     </main>
 
     <div id="notifBox" class="notif-box"></div>
