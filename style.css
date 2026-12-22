@@ -8,23 +8,26 @@ body {
 header {
     display:flex; justify-content:space-between; align-items:center;
     padding:14px 24px; background:rgba(30,30,30,.9);
-    border-bottom:2px solid #ff4500;
-    backdrop-filter: blur(10px);
+    border-bottom:2px solid #ff4500; backdrop-filter: blur(10px);
 }
 .logo { font-size:24px; font-weight:800; color:#ff4500; letter-spacing:1px; }
 .logo span { color:#ffd700; }
+.header-right { display:flex; align-items:center; gap:10px; }
 
-.header-right { display:flex; align-items:center; gap:12px; }
-
-.nav-btn {
-    background:linear-gradient(135deg,#ff4500,#ff6a00);
-    border:none; color:#fff; padding:8px 16px;
-    border-radius:8px; font-weight:700; cursor:pointer; text-decoration:none;
-    font-size:14px; transition:.2s;
+.btn {
+    padding:9px 18px; border-radius:10px; font-weight:700;
+    cursor:pointer; text-decoration:none; font-size:14px;
+    border:none; transition:.2s;
 }
-.nav-btn:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(255,69,0,.4); }
+.btn-orange { background:linear-gradient(135deg,#ff4500,#ff6a00); color:#fff; }
+.btn-orange:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(255,69,0,.4); }
+.btn-dark { background:#2a2a2a; color:#fff; border:1px solid #444; }
+.btn-dark:hover { background:#333; border-color:#ff4500; }
 
-.balance { color:#ffd700; font-weight:800; font-size:18px; }
+.balance-pill {
+    background:#1e1e1e; padding:8px 14px; border-radius:10px;
+    color:#ffd700; font-weight:800; border:1px solid #333;
+}
 
 main {
     flex:1; display:flex; flex-direction:column;
@@ -33,9 +36,7 @@ main {
 }
 
 /* Колесо */
-.wheel-section {
-    display:flex; flex-direction:column; align-items:center; gap:18px;
-}
+.wheel-section { display:flex; flex-direction:column; align-items:center; gap:14px; }
 
 .chance-circle {
     width:360px; height:360px; border-radius:50%;
@@ -48,14 +49,20 @@ main {
 .chance-inner {
     width:270px; height:270px; border-radius:50%;
     background:radial-gradient(circle, #222, #111);
-    display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
-    border:3px solid #333;
-    box-shadow:inset 0 0 20px rgba(0,0,0,.8);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:3px solid #333; box-shadow:inset 0 0 20px rgba(0,0,0,.8);
 }
 .chance-icon { font-size:56px; margin-bottom:6px; }
 .chance-value { font-size:48px; font-weight:800; }
-.chance-sub { font-size:11px; color:#aaa; letter-spacing:1px; margin-top:6px; }
+.chance-sub { font-size:11px; color:#aaa; letter-spacing:1px; margin-top:6px; text-align:center; padding:0 10px; }
+
+.mult-row { display:flex; gap:10px; }
+.mult-btn {
+    background:#2a2a2a; border:1px solid #444; color:#ffd700;
+    padding:8px 18px; border-radius:8px; font-weight:800; cursor:pointer;
+    transition:.2s;
+}
+.mult-btn:hover { background:#ff4500; color:#fff; border-color:#ff4500; }
 
 #upgradeBtn {
     width:360px; padding:16px; font-size:20px; font-weight:800;
@@ -65,24 +72,21 @@ main {
 }
 #upgradeBtn:hover { transform:scale(1.03); box-shadow:0 6px 25px rgba(255,69,0,.5); }
 
-/* Низ */
+/* Нижние панели */
 .bottom-section {
     display:grid; grid-template-columns: 1fr 1fr;
     gap:20px; width:100%; max-width:1100px;
 }
 .panel {
-    background:rgba(30,30,30,.85);
-    padding:16px; border-radius:14px;
-    border:1px solid #333;
-    box-shadow:0 8px 30px rgba(0,0,0,.5);
+    background:rgba(30,30,30,.85); padding:16px; border-radius:14px;
+    border:1px solid #333; box-shadow:0 8px 30px rgba(0,0,0,.5);
 }
 .panel h3 { color:#ff4500; margin-bottom:12px; font-size:18px; }
 
 .panel-tabs { display:flex; gap:8px; margin-bottom:12px; }
 .tab {
     flex:1; background:#2a2a2a; border:none; color:#fff;
-    padding:10px; border-radius:8px; cursor:pointer; font-weight:700;
-    transition:.2s;
+    padding:10px; border-radius:8px; cursor:pointer; font-weight:700; transition:.2s;
 }
 .tab.active { background:linear-gradient(135deg,#ff4500,#ff6a00); }
 
@@ -97,12 +101,34 @@ main {
 }
 .rank-card:hover { border-color:#ff4500; background:#333; }
 .rank-card.selected { border-color:#ffd700; background:#333; box-shadow:0 0 15px rgba(255,215,0,.2); }
+.rank-card .actions { display:flex; gap:6px; }
 .rank-card button {
     background:linear-gradient(135deg,#2ecc71,#27ae60);
-    border:none; color:#fff; padding:6px 12px;
-    border-radius:6px; font-weight:700; cursor:pointer; font-size:12px;
+    border:none; color:#fff; padding:6px 10px; border-radius:6px;
+    font-weight:700; cursor:pointer; font-size:12px;
 }
+.rank-card button.sell { background:linear-gradient(135deg,#e67e22,#d35400); }
 .rank-card button:disabled { background:#444; cursor:not-allowed; }
+
+/* Профиль */
+.profile-section { width:100%; max-width:1100px; }
+.profile-card {
+    display:flex; align-items:center; gap:18px;
+    background:rgba(30,30,30,.85); padding:18px; border-radius:14px;
+    border:1px solid #333; box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+.avatar {
+    width:70px; height:70px; border-radius:50%;
+    background:linear-gradient(135deg,#ff4500,#ffd700);
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px; border:3px solid #fff;
+}
+.profile-info { display:flex; flex-direction:column; gap:4px; }
+.profile-name { font-size:18px; font-weight:800; color:#fff; }
+.profile-best { font-size:14px; color:#aaa; }
+.profile-best span { color:#ffd700; font-weight:700; }
+.profile-balance { font-size:14px; color:#aaa; }
+.profile-balance span { color:#ffd700; font-weight:700; }
 
 /* Уведомления */
 .notif-box {
@@ -111,22 +137,16 @@ main {
 }
 .notif {
     background:#1e1e1e; border-radius:12px; padding:16px 20px;
-    min-width:280px; color:#fff;
-    box-shadow:0 8px 30px rgba(0,0,0,.7);
-    border-left:6px solid #fff;
-    opacity:0; transform:translateX(-120%);
-    transition:all .4s cubic-bezier(.22,1,.36,1);
-    position:relative;
+    min-width:280px; color:#fff; box-shadow:0 8px 30px rgba(0,0,0,.7);
+    border-left:6px solid #fff; opacity:0; transform:translateX(-120%);
+    transition:all .4s cubic-bezier(.22,1,.36,1); position:relative;
 }
 .notif.show { opacity:1; transform:translateX(0); }
 .notif.win { border-left-color:#2ecc71; }
 .notif.lose { border-left-color:#e74c3c; }
 .notif-title { font-size:28px; font-weight:800; }
 .notif-sub { font-size:14px; opacity:.85; margin-top:2px; }
-.notif-close {
-    position:absolute; top:8px; right:12px;
-    cursor:pointer; color:#aaa; font-size:18px;
-}
+.notif-close { position:absolute; top:8px; right:12px; cursor:pointer; color:#aaa; font-size:18px; }
 .notif-close:hover { color:#fff; }
 
 /* Модалка */
@@ -139,11 +159,7 @@ main {
 .close { float:right; font-size:26px; cursor:pointer; color:#fff; }
 #historyList p { padding:10px 0; border-bottom:1px solid #333; }
 
-/* Вспышки */
-.flash-overlay {
-    position:fixed; inset:0; z-index:998; pointer-events:none;
-    opacity:0; transition:opacity .3s;
-}
+.flash-overlay { position:fixed; inset:0; z-index:998; pointer-events:none; opacity:0; transition:opacity .3s; }
 .flash-overlay.win { background:rgba(46,204,113,.2); }
 .flash-overlay.lose { background:rgba(231,76,60,.2); }
 .flash-overlay.show { opacity:1; }
@@ -164,11 +180,11 @@ main {
 }
 .chance-circle.win { animation: pop .5s; }
 
-/* Адаптив */
 @media (max-width:900px) {
     .bottom-section { grid-template-columns:1fr; }
     .chance-circle { width:260px; height:260px; }
     .chance-inner { width:190px; height:190px; }
     .chance-value { font-size:34px; }
     #upgradeBtn { width:260px; }
+    .profile-card { flex-direction:column; text-align:center; }
 }
