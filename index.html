@@ -8,7 +8,7 @@
 </head>
 <body>
     <header>
-        <div class="logo">SvoGrade <span>⚡</span></div>
+        <div class="logo" onclick="goHome()">SvoGrade <span>⚡</span></div>
         <div class="header-right">
             <a href="contracts.html" class="btn btn-orange">Контракты</a>
             <button class="btn btn-dark" onclick="openHistory()">История</button>
@@ -17,13 +17,19 @@
     </header>
 
     <main>
-        <!-- Колесо сверху по центру -->
+        <!-- Колесо -->
         <section class="wheel-section">
-            <div class="chance-circle" id="chanceCircle">
-                <div class="chance-inner">
-                    <div class="chance-icon" id="chanceIcon">🎖️</div>
-                    <div class="chance-value" id="chanceText">0.00%</div>
-                    <div class="chance-sub" id="chanceSub">ВЫБЕРИТЕ СТАВКУ И ЦЕЛЬ</div>
+            <div class="wheel-wrap">
+                <div class="chance-circle" id="chanceCircle">
+                    <div class="chance-inner">
+                        <div class="chance-icon" id="chanceIcon">🎖️</div>
+                        <div class="chance-value" id="chanceText">0.00%</div>
+                        <div class="chance-sub" id="chanceSub">ВЫБЕРИ СТАВКУ И ЦЕЛЬ</div>
+                    </div>
+                </div>
+                <!-- Стрелка -->
+                <div class="arrow-orbit" id="arrowOrbit">
+                    <div class="arrow">▲</div>
                 </div>
             </div>
 
@@ -36,7 +42,7 @@
             <button id="upgradeBtn" onclick="upgrade()">УЛУЧШИТЬ</button>
         </section>
 
-        <!-- Нижние панели -->
+        <!-- Панели -->
         <section class="bottom-section">
             <div class="panel">
                 <div class="panel-tabs">
@@ -58,9 +64,13 @@
             <div class="profile-card">
                 <div class="avatar" id="avatar">🎖️</div>
                 <div class="profile-info">
-                    <div class="profile-name">Ваш профиль</div>
+                    <div class="profile-name" id="profileName">Игрок</div>
                     <div class="profile-best">Лучшее звание: <span id="bestRank">—</span></div>
                     <div class="profile-balance">Контрактов: <span id="balanceProfile">5</span></div>
+                </div>
+                <div class="profile-history">
+                    <div class="profile-history-title">Последние апгрейды</div>
+                    <div id="profileHistory"></div>
                 </div>
             </div>
         </section>
@@ -71,7 +81,7 @@
     <div id="historyModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHistory()">&times;</span>
-            <h2>История</h2>
+            <h2>Вся история</h2>
             <div id="historyList"></div>
         </div>
     </div>
