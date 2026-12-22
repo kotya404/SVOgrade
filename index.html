@@ -10,28 +10,35 @@
     <header>
         <div class="logo">SvoGrade <span>⚡</span></div>
         <div class="header-right">
-            <a href="contracts.html" class="nav-btn">Контракты</a>
-            <button class="nav-btn" onclick="openHistory()">История</button>
-            <div class="balance">💰 <span id="balance">5</span></div>
+            <a href="contracts.html" class="btn btn-orange">Контракты</a>
+            <button class="btn btn-dark" onclick="openHistory()">История</button>
+            <div class="balance-pill">💰 <span id="balance">5</span></div>
         </div>
     </header>
 
     <main>
-        <!-- Верх: колесо по центру -->
+        <!-- Колесо сверху по центру -->
         <section class="wheel-section">
             <div class="chance-circle" id="chanceCircle">
                 <div class="chance-inner">
                     <div class="chance-icon" id="chanceIcon">🎖️</div>
                     <div class="chance-value" id="chanceText">0.00%</div>
-                    <div class="chance-sub">ВЫБЕРИТЕ СТАВКУ И ЦЕЛЬ</div>
+                    <div class="chance-sub" id="chanceSub">ВЫБЕРИТЕ СТАВКУ И ЦЕЛЬ</div>
                 </div>
             </div>
+
+            <div class="mult-row">
+                <button class="mult-btn" onclick="setMultiplier(2)">x2</button>
+                <button class="mult-btn" onclick="setMultiplier(4)">x4</button>
+                <button class="mult-btn" onclick="setMultiplier(10)">x10</button>
+            </div>
+
             <button id="upgradeBtn" onclick="upgrade()">УЛУЧШИТЬ</button>
         </section>
 
-        <!-- Низ: слева инвентарь/магазин, справа цель -->
+        <!-- Нижние панели -->
         <section class="bottom-section">
-            <div class="panel left-panel">
+            <div class="panel">
                 <div class="panel-tabs">
                     <button id="tabInv" class="tab active" onclick="switchPanel('inventory')">Инвентарь</button>
                     <button id="tabShop" class="tab" onclick="switchPanel('shop')">Магазин</button>
@@ -40,9 +47,21 @@
                 <div id="shopList" class="tab-content"></div>
             </div>
 
-            <div class="panel right-panel">
+            <div class="panel">
                 <h3>Цель апгрейда</h3>
                 <div id="targetList"></div>
+            </div>
+        </section>
+
+        <!-- Профиль -->
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="avatar" id="avatar">🎖️</div>
+                <div class="profile-info">
+                    <div class="profile-name">Ваш профиль</div>
+                    <div class="profile-best">Лучшее звание: <span id="bestRank">—</span></div>
+                    <div class="profile-balance">Контрактов: <span id="balanceProfile">5</span></div>
+                </div>
             </div>
         </section>
     </main>
