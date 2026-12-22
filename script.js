@@ -10,8 +10,14 @@ const ranks = [
     { name: 'Легенда', price: 256, icon: '🏆' }
 ];
 
-let balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '5'));
+// Сброс старых данных, если в инвентаре больше 1 звания
 let ownedRanks = JSON.parse(localStorage.getItem('sv_owned') || '[0]');
+if (ownedRanks.length > 1) {
+    ownedRanks = [0];
+    localStorage.setItem('sv_owned', JSON.stringify(ownedRanks));
+}
+
+let balance = Math.max(0, parseInt(localStorage.getItem('sv_balance') || '5'));
 let currentRank = Math.min(...ownedRanks);
 let targetIndex = null;
 let history = JSON.parse(localStorage.getItem('sv_history') || '[]');
@@ -31,7 +37,7 @@ function renderInventory() {
         const div = document.createElement('div');
         div.className = 'rank-card' + (i === currentRank ? ' selected' : '');
         div.innerHTML = `<span>${ranks[i].icon} ${ranks[i].name}</span><span style="color:#ffd700">${ranks[i].price} к.</span>`;
-        div.onclick = () => { currentRank = i; renderInventory(); updateChance(); };
+        div.onclick = () => { currentRank = i; renderInventory(); updateChance(); renderTargets(); };
         box.appendChild(div);
     });
     if (ownedRanks.length === 0) box.innerHTML = '<p>Пусто</p>';
@@ -105,7 +111,6 @@ function showNotif(title, sub, type) {
     `;
     notif.querySelector('.notif-close').onclick = () => notif.remove();
     box.appendChild(notif);
-
     requestAnimationFrame(() => notif.classList.add('show'));
     setTimeout(() => {
         notif.classList.remove('show');
@@ -144,24 +149,14 @@ function upgrade() {
             balance -= price;
             if (!ownedRanks.includes(targetIndex)) ownedRanks.push(targetIndex);
             currentRank = targetIndex;
-            history.unshift({
-                from: ranks[currentRank].name,
-                to: ranks[targetIndex].name,
-                result: 'Успех',
-                time: new Date().toLocaleString()
-            });
+            history.unshift({ from: ranks[currentRank].name, to: ranks[targetIndex].name, result: 'Успех', time: new Date().toLocaleString() });
             showNotif('100', 'Победа', 'win');
             flash('win');
             circle.classList.add('win');
             setTimeout(() => circle.classList.remove('win'), 500);
         } else {
             balance -= ranks[currentRank].price;
-            history.unshift({
-                from: ranks[currentRank].name,
-                to: ranks[targetIndex].name,
-                result: 'Провал',
-                time: new Date().toLocaleString()
-            });
+            history.unshift({ from: ranks[currentRank].name, to: ranks[targetIndex].name, result: 'Провал', time: new Date().toLocaleString() });
             showNotif('200', 'Проигрыш', 'lose');
             flash('lose');
             circle.classList.add('lose');
