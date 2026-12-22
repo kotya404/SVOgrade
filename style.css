@@ -9,37 +9,29 @@ header {
     display:flex; justify-content:space-between; align-items:center;
     padding:14px 24px; background:rgba(30,30,30,.9);
     border-bottom:2px solid #ff4500; backdrop-filter: blur(10px);
+    position:sticky; top:0; z-index:50;
 }
-.logo { font-size:24px; font-weight:800; color:#ff4500; letter-spacing:1px; }
+.logo { font-size:24px; font-weight:800; color:#ff4500; letter-spacing:1px; cursor:pointer; transition:.2s; }
+.logo:hover { transform:scale(1.05); }
 .logo span { color:#ffd700; }
 .header-right { display:flex; align-items:center; gap:10px; }
 
-.btn {
-    padding:9px 18px; border-radius:10px; font-weight:700;
-    cursor:pointer; text-decoration:none; font-size:14px;
-    border:none; transition:.2s;
-}
+.btn { padding:9px 18px; border-radius:10px; font-weight:700; cursor:pointer; text-decoration:none; font-size:14px; border:none; transition:.2s; }
 .btn-orange { background:linear-gradient(135deg,#ff4500,#ff6a00); color:#fff; }
 .btn-orange:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(255,69,0,.4); }
 .btn-dark { background:#2a2a2a; color:#fff; border:1px solid #444; }
 .btn-dark:hover { background:#333; border-color:#ff4500; }
 
-.balance-pill {
-    background:#1e1e1e; padding:8px 14px; border-radius:10px;
-    color:#ffd700; font-weight:800; border:1px solid #333;
-}
+.balance-pill { background:#1e1e1e; padding:8px 14px; border-radius:10px; color:#ffd700; font-weight:800; border:1px solid #333; }
 
-main {
-    flex:1; display:flex; flex-direction:column;
-    align-items:center; gap:25px; padding:25px 15px;
-    max-width:1400px; margin:0 auto; width:100%;
-}
+main { flex:1; display:flex; flex-direction:column; align-items:center; gap:25px; padding:25px 15px; max-width:1400px; margin:0 auto; width:100%; }
 
 /* Колесо */
 .wheel-section { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.wheel-wrap { position:relative; width:360px; height:360px; }
 
 .chance-circle {
-    width:360px; height:360px; border-radius:50%;
+    width:100%; height:100%; border-radius:50%;
     background: conic-gradient(#ff4500 0deg 0deg, #1e1e1e 0deg 360deg);
     border:8px solid #ff4500;
     box-shadow:0 0 70px rgba(255,69,0,.35), inset 0 0 30px rgba(0,0,0,.6);
@@ -56,59 +48,66 @@ main {
 .chance-value { font-size:48px; font-weight:800; }
 .chance-sub { font-size:11px; color:#aaa; letter-spacing:1px; margin-top:6px; text-align:center; padding:0 10px; }
 
-.mult-row { display:flex; gap:10px; }
-.mult-btn {
-    background:#2a2a2a; border:1px solid #444; color:#ffd700;
-    padding:8px 18px; border-radius:8px; font-weight:800; cursor:pointer;
-    transition:.2s;
+/* Стрелка-орбита */
+.arrow-orbit {
+    position:absolute; inset:0;
+    display:flex; justify-content:center; align-items:flex-start;
+    transform-origin:center center;
+    pointer-events:none;
+    transition: transform 2.4s cubic-bezier(.22,1,.36,1);
 }
+.arrow {
+    font-size:28px; color:#fff; margin-top:-18px;
+    text-shadow:0 0 10px #000, 0 0 20px #ff4500;
+}
+
+.mult-row { display:flex; gap:10px; }
+.mult-btn { background:#2a2a2a; border:1px solid #444; color:#ffd700; padding:8px 18px; border-radius:8px; font-weight:800; cursor:pointer; transition:.2s; }
 .mult-btn:hover { background:#ff4500; color:#fff; border-color:#ff4500; }
 
 #upgradeBtn {
     width:360px; padding:16px; font-size:20px; font-weight:800;
     background:linear-gradient(135deg,#ff4500,#ff6a00);
-    border:none; border-radius:12px; color:#fff;
-    cursor:pointer; transition:.2s; letter-spacing:1px;
+    border:none; border-radius:12px; color:#fff; cursor:pointer; transition:.2s; letter-spacing:1px;
 }
 #upgradeBtn:hover { transform:scale(1.03); box-shadow:0 6px 25px rgba(255,69,0,.5); }
 
-/* Нижние панели */
-.bottom-section {
-    display:grid; grid-template-columns: 1fr 1fr;
-    gap:20px; width:100%; max-width:1100px;
-}
-.panel {
-    background:rgba(30,30,30,.85); padding:16px; border-radius:14px;
-    border:1px solid #333; box-shadow:0 8px 30px rgba(0,0,0,.5);
-}
+/* Панели */
+.bottom-section { display:grid; grid-template-columns:1fr 1fr; gap:20px; width:100%; max-width:1100px; }
+.panel { background:rgba(30,30,30,.85); padding:16px; border-radius:14px; border:1px solid #333; box-shadow:0 8px 30px rgba(0,0,0,.5); }
 .panel h3 { color:#ff4500; margin-bottom:12px; font-size:18px; }
 
 .panel-tabs { display:flex; gap:8px; margin-bottom:12px; }
-.tab {
-    flex:1; background:#2a2a2a; border:none; color:#fff;
-    padding:10px; border-radius:8px; cursor:pointer; font-weight:700; transition:.2s;
-}
+.tab { flex:1; background:#2a2a2a; border:none; color:#fff; padding:10px; border-radius:8px; cursor:pointer; font-weight:700; transition:.2s; }
 .tab.active { background:linear-gradient(135deg,#ff4500,#ff6a00); }
-
 .tab-content { display:none; }
 .tab-content.active { display:block; }
 
-.rank-card {
-    display:flex; justify-content:space-between; align-items:center;
-    padding:10px 12px; background:#2a2a2a; border-radius:8px;
-    margin-bottom:6px; font-size:14px; cursor:pointer;
-    border:1px solid transparent; transition:.2s;
+/* Плитки */
+.rank-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(105px,1fr)); gap:8px; }
+.rank-tile {
+    background:linear-gradient(135deg,#2a2a2a,#1e1e1e);
+    border:1px solid #333; border-radius:10px;
+    padding:10px 6px; text-align:center; cursor:pointer;
+    transition:.2s; position:relative; user-select:none;
 }
-.rank-card:hover { border-color:#ff4500; background:#333; }
-.rank-card.selected { border-color:#ffd700; background:#333; box-shadow:0 0 15px rgba(255,215,0,.2); }
-.rank-card .actions { display:flex; gap:6px; }
-.rank-card button {
-    background:linear-gradient(135deg,#2ecc71,#27ae60);
-    border:none; color:#fff; padding:6px 10px; border-radius:6px;
-    font-weight:700; cursor:pointer; font-size:12px;
+.rank-tile:hover { border-color:#ff4500; transform:translateY(-2px); }
+.rank-tile.selected { border-color:#ffd700; box-shadow:0 0 15px rgba(255,215,0,.4); background:linear-gradient(135deg,#3a3a2a,#2a2a1e); }
+.rank-tile .tile-icon { font-size:26px; }
+.rank-tile .tile-name { font-size:12px; font-weight:700; margin-top:4px; }
+.rank-tile .tile-price { font-size:11px; color:#ffd700; margin-top:2px; }
+.rank-tile .tile-sell {
+    position:absolute; top:4px; right:4px;
+    background:#e67e22; color:#fff; border:none;
+    width:18px; height:18px; border-radius:50%;
+    font-size:10px; cursor:pointer; line-height:1;
 }
-.rank-card button.sell { background:linear-gradient(135deg,#e67e22,#d35400); }
-.rank-card button:disabled { background:#444; cursor:not-allowed; }
+.rank-tile .tile-check {
+    position:absolute; top:4px; left:4px;
+    width:18px; height:18px; border-radius:50%;
+    background:#444; border:2px solid #666;
+}
+.rank-tile.selected .tile-check { background:#2ecc71; border-color:#2ecc71; }
 
 /* Профиль */
 .profile-section { width:100%; max-width:1100px; }
@@ -116,25 +115,27 @@ main {
     display:flex; align-items:center; gap:18px;
     background:rgba(30,30,30,.85); padding:18px; border-radius:14px;
     border:1px solid #333; box-shadow:0 8px 30px rgba(0,0,0,.5);
+    flex-wrap:wrap;
 }
 .avatar {
     width:70px; height:70px; border-radius:50%;
     background:linear-gradient(135deg,#ff4500,#ffd700);
     display:flex; align-items:center; justify-content:center;
-    font-size:34px; border:3px solid #fff;
+    font-size:34px; border:3px solid #fff; flex-shrink:0;
 }
-.profile-info { display:flex; flex-direction:column; gap:4px; }
+.profile-info { display:flex; flex-direction:column; gap:4px; min-width:200px; }
 .profile-name { font-size:18px; font-weight:800; color:#fff; }
 .profile-best { font-size:14px; color:#aaa; }
 .profile-best span { color:#ffd700; font-weight:700; }
 .profile-balance { font-size:14px; color:#aaa; }
 .profile-balance span { color:#ffd700; font-weight:700; }
 
+.profile-history { flex:1; min-width:250px; }
+.profile-history-title { font-size:13px; color:#ff4500; font-weight:700; margin-bottom:6px; text-transform:uppercase; letter-spacing:1px; }
+#profileHistory p { font-size:12px; color:#ccc; padding:3px 0; border-bottom:1px solid #2a2a2a; }
+
 /* Уведомления */
-.notif-box {
-    position:fixed; top:80px; left:20px; z-index:999;
-    display:flex; flex-direction:column; gap:10px;
-}
+.notif-box { position:fixed; top:80px; left:20px; z-index:999; display:flex; flex-direction:column; gap:10px; }
 .notif {
     background:#1e1e1e; border-radius:12px; padding:16px 20px;
     min-width:280px; color:#fff; box-shadow:0 8px 30px rgba(0,0,0,.7);
@@ -151,14 +152,11 @@ main {
 
 /* Модалка */
 .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:100; }
-.modal-content {
-    background:#1e1e1e; margin:12% auto; padding:20px;
-    width:90%; max-width:500px; border-radius:14px;
-    border:2px solid #ff4500; max-height:70vh; overflow-y:auto;
-}
+.modal-content { background:#1e1e1e; margin:12% auto; padding:20px; width:90%; max-width:500px; border-radius:14px; border:2px solid #ff4500; max-height:70vh; overflow-y:auto; }
 .close { float:right; font-size:26px; cursor:pointer; color:#fff; }
 #historyList p { padding:10px 0; border-bottom:1px solid #333; }
 
+/* Вспышки */
 .flash-overlay { position:fixed; inset:0; z-index:998; pointer-events:none; opacity:0; transition:opacity .3s; }
 .flash-overlay.win { background:rgba(46,204,113,.2); }
 .flash-overlay.lose { background:rgba(231,76,60,.2); }
@@ -180,11 +178,52 @@ main {
 }
 .chance-circle.win { animation: pop .5s; }
 
+/* Контракты */
+.contracts-title { color:#ff4500; font-size:28px; margin-bottom:20px; text-align:center; }
+.contracts-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:16px; width:100%; max-width:900px; }
+.contract-card {
+    background:linear-gradient(135deg, #1e1e1e, #151515);
+    border-radius:14px; padding:18px; text-align:center;
+    border:1px solid #333; border-top:3px solid var(--accent, #ff4500);
+    transition:.2s; position:relative; overflow:hidden;
+}
+.contract-card:hover { transform:translateY(-4px); box-shadow:0 8px 25px rgba(0,0,0,.6); }
+.contract-icon { font-size:40px; margin-bottom:6px; }
+.contract-name { font-size:18px; font-weight:800; color:#fff; }
+.contract-time { font-size:12px; color:#aaa; margin-top:2px; }
+.contract-reward { font-size:16px; font-weight:800; color:#ffd700; margin:10px 0; }
+.contract-progress { height:6px; background:#2a2a2a; border-radius:3px; overflow:hidden; margin:10px 0; }
+.contract-progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--accent, #ff4500), #ffd700); transition:width .15s; }
+.contract-btn {
+    background:linear-gradient(135deg,#2ecc71,#27ae60);
+    border:none; color:#fff; padding:10px 18px;
+    border-radius:8px; font-weight:800; cursor:pointer; width:100%;
+    transition:.2s;
+}
+.contract-btn:hover:not(:disabled) { transform:scale(1.03); }
+.contract-btn:disabled { background:#444; cursor:not-allowed; }
+
+.daily-contract {
+    width:100%; max-width:600px; margin-bottom:20px;
+    background:linear-gradient(135deg,#2a1a00,#1a0d00);
+    border:2px solid #ffd700; border-radius:14px; padding:16px;
+    box-shadow:0 0 30px rgba(255,215,0,.3);
+}
+.daily-inner { display:flex; align-items:center; gap:14px; }
+.daily-icon { font-size:40px; }
+.daily-info { flex:1; }
+.daily-name { font-size:16px; font-weight:800; color:#ffd700; }
+.daily-desc { font-size:13px; color:#aaa; margin-top:2px; }
+.daily-desc b { color:#ffd700; }
+.daily-btn { background:linear-gradient(135deg,#ffd700,#ff8c00); border:none; color:#000; padding:10px 18px; border-radius:8px; font-weight:800; cursor:pointer; }
+.daily-btn:disabled { background:#444; color:#888; cursor:not-allowed; }
+
 @media (max-width:900px) {
     .bottom-section { grid-template-columns:1fr; }
-    .chance-circle { width:260px; height:260px; }
+    .wheel-wrap { width:260px; height:260px; }
     .chance-inner { width:190px; height:190px; }
     .chance-value { font-size:34px; }
     #upgradeBtn { width:260px; }
     .profile-card { flex-direction:column; text-align:center; }
+    .profile-history { text-align:left; }
 }
